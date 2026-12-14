@@ -43,7 +43,15 @@
   .tier-tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 3px 7px; border-radius: 5px; min-width: 54px; text-align: center; }
   .tier-tag.fun { color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 45%, transparent); }
   .tier-tag.tricky { color: var(--yellow); border: 1px solid color-mix(in srgb, var(--yellow) 45%, transparent); }
-  .tier-tag.taxing { color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 45%, transparent); }
+  .tier-tag.taxing { color: var(--orange); border: 1px solid color-mix(in srgb, var(--orange) 45%, transparent); }
+  .tier-tag.mayhem { color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 55%, transparent); }
+  .tier-tabs { display: flex; justify-content: center; gap: 8px; margin: 10px 0 8px; flex-wrap: wrap; }
+  .tier-tab { padding: 5px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent); background: color-mix(in srgb, var(--foreground) 5%, var(--background)); color: var(--foreground); font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1px; cursor: pointer; transition: transform 0.08s, border-color 0.12s; }
+  .tier-tab.fun.active { border-color: var(--green); color: var(--green); background: color-mix(in srgb, var(--green) 16%, var(--background)); }
+  .tier-tab.tricky.active { border-color: var(--yellow); color: var(--yellow); background: color-mix(in srgb, var(--yellow) 16%, var(--background)); }
+  .tier-tab.taxing.active { border-color: var(--orange); color: var(--orange); background: color-mix(in srgb, var(--orange) 16%, var(--background)); }
+  .tier-tab.mayhem.active { border-color: var(--red); color: var(--red); background: color-mix(in srgb, var(--red) 20%, var(--background)); }
+  .lvl-grid { display: flex; justify-content: center; gap: 6px; margin: 6px 0 10px; flex-wrap: wrap; min-height: 66px; align-content: flex-start; }
   #banner { position: fixed; inset: 0; display: none; place-items: center; text-align: center; pointer-events: none; z-index: 8; background: color-mix(in srgb, var(--background) 38%, transparent); }
   #banner.show { display: grid; }
   #banner > div { padding: 24px 38px; border-radius: 14px; background: color-mix(in srgb, var(--background) 92%, transparent); border: 1px solid color-mix(in srgb, var(--green) 45%, transparent); pointer-events: auto; }
@@ -149,6 +157,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.3 5.6"/><path d="M4 7v5h5"/></svg>
       <span class="s-lbl">Retry</span>
     </button>
+    <button class="skill-btn util-btn" id="btn-bgm" title="Toggle retro chiptune music (B)">
+      <span class="s-key">B</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span class="s-lbl">BGM</span>
+    </button>
     <button class="skill-btn util-btn danger" id="btn-nuke" title="Nuke all lemmings — press twice (X)">
       <span class="s-key">X</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M4.2 7.5l3.5 2M16.3 14.5l3.5 2M19.8 7.5l-3.5 2M7.7 14.5l-3.5 2"/></svg>
@@ -166,7 +179,7 @@
 
 <div id="title" class="screen show"><div>
   <h1>LEMMINGS 3D</h1>
-  <p>Guide the marching tribe across 10 classic 3D diorama levels — Fun, Tricky &amp; Taxing.</p>
+  <p>Guide the marching tribe across 20 classic 3D diorama levels — Fun, Tricky, Taxing &amp; Mayhem.</p>
   <div id="title-levels"></div>
   <p><span class="key">1–8</span> classic skills · <span class="key">Click</span> or <span class="key">← → + Space</span> assign · <span class="key">Space</span> to start</p>
   <p class="dim"><button class="lvl-pick" id="btn-fresh" style="display:none;margin-right:8px">New Campaign</button>? for all controls</p>
@@ -194,9 +207,9 @@
     <tr><td class="key">← → ↑ ↓ / WASD</td><td>Aim reticle / cycle between lemmings</td></tr>
     <tr><td class="key">Space / Enter</td><td>Assign skill to targeted lemming (or start / continue)</td></tr>
     <tr><td class="key">[ / ]</td><td>Decrease / Increase hatch Release Rate</td></tr>
-    <tr><td class="key">F · R · X</td><td>2× Fast-Forward · Restart level · Nuke (press twice)</td></tr>
+    <tr><td class="key">F · R · X · B</td><td>2× Speed · Restart · Nuke (twice) · Music on/off</td></tr>
     <tr><td class="key">Esc / P</td><td>Pause, resume, back to all games</td></tr>
-    <tr><td class="key">M · ?</td><td>Sound on/off · This help</td></tr>
+    <tr><td class="key">M · ?</td><td>Mute all audio · This help</td></tr>
   </table>
   <p class="dim">Press any key to close</p>
 </div></div>
@@ -345,7 +358,7 @@ const ACTIONS = {
   s1: ['Digit1'], s2: ['Digit2'], s3: ['Digit3'], s4: ['Digit4'],
   s5: ['Digit5'], s6: ['Digit6'], s7: ['Digit7'], s8: ['Digit8'],
   rrDown: ['BracketLeft', 'Minus'], rrUp: ['BracketRight', 'Equal'],
-  fast: ['KeyF'], retry: ['KeyR'], nuke: ['KeyX'],
+  fast: ['KeyF'], retry: ['KeyR'], nuke: ['KeyX'], bgm: ['KeyB'],
 };
 const _held = new Set(), _pressed = new Set(), _stepPressed = new Set();
 let _inStep = false;
@@ -441,16 +454,20 @@ function col(hex) { return new THREE.Color(hex); }
 function mixCol(hexA, hexB, t) { return new THREE.Color(hexA).lerp(new THREE.Color(hexB), t); }
 function cssCol(c) { return '#' + c.getHexString(); }
 
-// 5 PALETTE-derived diorama biome themes (work seamlessly in dark and light themes)
+// 8 PALETTE-derived diorama biome themes (work seamlessly in dark and light themes)
 const BIOMES = {
-  cavern:  { wall: () => mixCol(PALETTE.background, PALETTE.muted, _light ? 0.12 : 0.18), pillar: () => mixCol(PALETTE.background, PALETTE.muted, _light ? 0.22 : 0.32), crystalA: () => col(PALETTE.cyan),    crystalB: () => col(PALETTE.magenta), rim: () => col(PALETTE.cyan) },
-  marble:  { wall: () => mixCol(PALETTE.background, PALETTE.cyan,  _light ? 0.10 : 0.16), pillar: () => mixCol(PALETTE.background, PALETTE.foreground, _light ? 0.18 : 0.28), crystalA: () => col(PALETTE.yellow), crystalB: () => col(PALETTE.cyan),    rim: () => col(PALETTE.yellow) },
-  crystal: { wall: () => mixCol(PALETTE.background, PALETTE.magenta, _light ? 0.09 : 0.18), pillar: () => mixCol(PALETTE.background, PALETTE.blue, _light ? 0.20 : 0.30), crystalA: () => col(PALETTE.magenta), crystalB: () => col(PALETTE.accent), rim: () => col(PALETTE.magenta) },
-  forge:   { wall: () => mixCol(PALETTE.background, PALETTE.red,   _light ? 0.08 : 0.16), pillar: () => mixCol(PALETTE.background, PALETTE.orange, _light ? 0.18 : 0.26), crystalA: () => col(PALETTE.orange),  crystalB: () => col(PALETTE.yellow), rim: () => col(PALETTE.orange) },
-  citadel: { wall: () => mixCol(PALETTE.background, PALETTE.blue,  _light ? 0.10 : 0.20), pillar: () => mixCol(PALETTE.background, PALETTE.accent, _light ? 0.22 : 0.30), crystalA: () => col(PALETTE.green),   crystalB: () => col(PALETTE.yellow), rim: () => col(PALETTE.accent) },
+  cavern:  { wall: () => mixCol(PALETTE.background, PALETTE.muted, _light ? 0.12 : 0.18),   pillar: () => mixCol(PALETTE.background, PALETTE.muted, _light ? 0.22 : 0.32),      crystalA: () => col(PALETTE.cyan),    crystalB: () => col(PALETTE.magenta), rim: () => col(PALETTE.cyan),    dirtTint: () => col('#ffffff'),                                 grassTint: () => col('#ffffff'),                                 dustCol: () => _light ? col(PALETTE.muted) : col(PALETTE.accent), dustVy: 0.22, flame: () => col(PALETTE.orange) },
+  marble:  { wall: () => mixCol(PALETTE.background, PALETTE.cyan, _light ? 0.10 : 0.16),    pillar: () => mixCol(PALETTE.background, PALETTE.foreground, _light ? 0.18 : 0.28), crystalA: () => col(PALETTE.yellow),  crystalB: () => col(PALETTE.cyan),    rim: () => col(PALETTE.yellow),  dirtTint: () => mixCol('#ffffff', PALETTE.yellow, 0.24),        grassTint: () => mixCol('#ffffff', PALETTE.yellow, 0.12),        dustCol: () => col(PALETTE.yellow),                               dustVy: 0.20, flame: () => col(PALETTE.yellow) },
+  crystal: { wall: () => mixCol(PALETTE.background, PALETTE.magenta, _light ? 0.09 : 0.18), pillar: () => mixCol(PALETTE.background, PALETTE.blue, _light ? 0.20 : 0.30),       crystalA: () => col(PALETTE.magenta), crystalB: () => col(PALETTE.accent),  rim: () => col(PALETTE.magenta), dirtTint: () => mixCol('#ffffff', PALETTE.magenta, 0.22),       grassTint: () => mixCol('#ffffff', PALETTE.cyan, 0.22),          dustCol: () => col(PALETTE.magenta),                              dustVy: 0.26, flame: () => col(PALETTE.cyan) },
+  forge:   { wall: () => mixCol(PALETTE.background, PALETTE.red, _light ? 0.08 : 0.16),     pillar: () => mixCol(PALETTE.background, PALETTE.orange, _light ? 0.18 : 0.26),     crystalA: () => col(PALETTE.orange),  crystalB: () => col(PALETTE.yellow),  rim: () => col(PALETTE.orange),  dirtTint: () => mixCol('#ffffff', PALETTE.red, 0.18),           grassTint: () => mixCol('#ffffff', PALETTE.orange, 0.16),        dustCol: () => col(PALETTE.orange),                               dustVy: 0.55, flame: () => col(PALETTE.orange) },
+  citadel: { wall: () => mixCol(PALETTE.background, PALETTE.blue, _light ? 0.10 : 0.20),    pillar: () => mixCol(PALETTE.background, PALETTE.accent, _light ? 0.22 : 0.30),     crystalA: () => col(PALETTE.green),   crystalB: () => col(PALETTE.yellow),  rim: () => col(PALETTE.accent),  dirtTint: () => mixCol('#ffffff', PALETTE.blue, 0.14),          grassTint: () => col('#ffffff'),                                 dustCol: () => col(PALETTE.accent),                               dustVy: 0.22, flame: () => col(PALETTE.yellow) },
+  glacier: { wall: () => mixCol(PALETTE.background, PALETTE.cyan, _light ? 0.14 : 0.24),    pillar: () => mixCol(PALETTE.background, PALETTE.blue, _light ? 0.24 : 0.38),       crystalA: () => col(PALETTE.cyan),    crystalB: () => mixCol(PALETTE.cyan, '#ffffff', 0.45), rim: () => col(PALETTE.cyan), dirtTint: () => mixCol('#ffffff', PALETTE.cyan, 0.42),          grassTint: () => mixCol('#ffffff', PALETTE.cyan, 0.58),          dustCol: () => mixCol(PALETTE.cyan, '#ffffff', _light ? 0.1 : 0.65), dustVy: -0.75, flame: () => col(PALETTE.cyan) },
+  sunken:  { wall: () => mixCol(PALETTE.background, PALETTE.green, _light ? 0.10 : 0.20),   pillar: () => mixCol(PALETTE.background, PALETTE.cyan, _light ? 0.20 : 0.32),       crystalA: () => col(PALETTE.green),   crystalB: () => col(PALETTE.cyan),    rim: () => col(PALETTE.green),   dirtTint: () => mixCol('#ffffff', PALETTE.cyan, 0.32),          grassTint: () => mixCol('#ffffff', PALETTE.green, 0.28),         dustCol: () => col(PALETTE.cyan),                                 dustVy: 0.68, flame: () => col(PALETTE.green) },
+  inferno: { wall: () => mixCol(PALETTE.background, PALETTE.red, _light ? 0.12 : 0.25),     pillar: () => mixCol(PALETTE.background, PALETTE.red, _light ? 0.22 : 0.36),        crystalA: () => col(PALETTE.red),     crystalB: () => col(PALETTE.orange),  rim: () => col(PALETTE.red),     dirtTint: () => mixCol('#ffffff', PALETTE.red, 0.34),           grassTint: () => mixCol('#ffffff', PALETTE.orange, 0.36),        dustCol: () => col(PALETTE.yellow),                               dustVy: 1.05, flame: () => col(PALETTE.red) },
+  astral:  { wall: () => mixCol(PALETTE.background, PALETTE.magenta, _light ? 0.12 : 0.24), pillar: () => mixCol(PALETTE.background, PALETTE.accent, _light ? 0.24 : 0.38),     crystalA: () => col(PALETTE.yellow),  crystalB: () => col(PALETTE.magenta), rim: () => col(PALETTE.yellow),  dirtTint: () => mixCol('#ffffff', PALETTE.blue, 0.28),          grassTint: () => mixCol('#ffffff', PALETTE.yellow, 0.26),        dustCol: () => col(PALETTE.yellow),                               dustVy: 0.35, flame: () => col(PALETTE.magenta) },
 };
 
-// 10 handcrafted classic-inspired Lemmings diorama levels (Fun 1–4, Tricky 5–7, Taxing 8–10)
+// 20 handcrafted classic-inspired Lemmings diorama levels (Fun 1–4, Tricky 5–7, Taxing 8–15, Mayhem 16–20)
 const LEVELS = [
   {
     tier: 'FUN', biome: 'cavern', name: 'JUST DIG!',
@@ -684,16 +701,298 @@ const LEVELS = [
       setRect(25, 7, 27, 13, 3);
     },
   },
+  // --- LEVELS 11–15: TAXING (Springs, Portals, One-Way Walls, Twin Hatches) ---
+  {
+    tier: 'TAXING', biome: 'glacier', name: 'FROSTBYTE SPRING',
+    hint: 'Step onto the Spring Pad to vault the icy chasm, BASH (6) the frost wall, then BUILD (5) to the exit!',
+    total: 14, need: 10, time: 185, minRR: 45, defaultSkill: 'bash',
+    hatch: [10, 22], exit: [54, 16],
+    springs: [[19, 16]],
+    skills: { climb: 4, float: 4, bomb: 4, block: 4, build: 8, bash: 6, mine: 4, dig: 4 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 29, 3);
+      setRect(58, 4, 59, 28, 3);
+      // Icy abyss hazard
+      setRect(21, 4, 57, 5, 6);
+      // West Glacier Shelf (Spring Pad at [19, 16] vaults 10 cells -> lands cleanly at x=29, y=18!)
+      setRect(6, 4, 20, 14, 1);
+      setRect(6, 15, 20, 15, 2);
+      // Central Glacier Island
+      setRect(28, 6, 40, 16, 1);
+      setRect(28, 17, 40, 17, 2);
+      setRect(34, 18, 36, 24, 3);      // icy brick wall to bash
+      setRect(33, 25, 37, 25, 4);
+      // East Glacier Exit Island (gap x=41..47 = 7 cells -> 1 clean bridge!)
+      setRect(48, 6, 57, 14, 1);
+      setRect(48, 15, 57, 15, 2);
+    },
+  },
+  {
+    tier: 'TAXING', biome: 'sunken', name: 'THE PORTAL VAULT',
+    hint: 'Enter the Arcane Portal to warp across the ruins, then FLOAT (2) or MINE (7) down and BASH (6) to the exit!',
+    total: 14, need: 10, time: 190, minRR: 45, defaultSkill: 'float',
+    hatch: [10, 28], exit: [14, 8],
+    portals: [{ in: [24, 23], out: [48, 25] }],
+    skills: { climb: 4, float: 14, bomb: 4, block: 4, build: 6, bash: 6, mine: 6, dig: 6 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 31, 3);
+      setRect(58, 4, 59, 31, 3);
+      // Sealed upper-left steel portal vault
+      setRect(6, 21, 26, 22, 4);
+      setRect(27, 21, 28, 30, 4);
+      // High eastern aqueduct (drop 25->8 = 8.5u lethal -> needs Floaters or Miner!)
+      setRect(42, 22, 57, 23, 1);
+      setRect(42, 24, 57, 24, 2);
+      // Sunken lower temple floor
+      setRect(6, 4, 57, 6, 1);
+      setRect(6, 7, 57, 7, 2);
+      // Submerged brick guardian wall between landing zone and exit
+      setRect(22, 8, 25, 15, 3);
+      setRect(21, 16, 26, 16, 4);
+    },
+  },
+  {
+    tier: 'TAXING', biome: 'marble', name: 'ONE-WAY FORTRESS',
+    hint: 'Chevron walls only break in their arrow direction! BASH (6) left through <<<, then right through >>>.',
+    total: 14, need: 10, time: 195, minRR: 46, defaultSkill: 'bash',
+    hatch: [32, 29], exit: [52, 10],
+    skills: { climb: 4, float: 4, bomb: 4, block: 4, build: 6, bash: 8, mine: 4, dig: 4 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 32, 3);
+      setRect(58, 4, 59, 32, 3);
+      // Upper central gallery
+      setRect(20, 23, 44, 24, 1);
+      setRect(20, 25, 44, 25, 2);
+      setRect(43, 26, 44, 31, 4);      // Steel wall on right forces tribe left
+      setRect(20, 26, 22, 31, 8);      // <<< Left-only One-Way Wall!
+      setRect(19, 32, 23, 32, 4);
+      // West stepping terrace (drop 26->18 = 4.0u safe)
+      setRect(6, 16, 19, 17, 1);
+      setRect(6, 18, 19, 18, 2);
+      // Bottom Marble Hall (drop 19->10 = 4.5u safe)
+      setRect(6, 4, 57, 8, 1);
+      setRect(6, 9, 57, 9, 2);
+      setRect(36, 10, 39, 17, 7);      // >>> Right-only One-Way Wall guarding exit!
+      setRect(35, 18, 40, 18, 4);
+    },
+  },
+  {
+    tier: 'TAXING', biome: 'crystal', name: 'TWIN HATCH SYMPHONY',
+    hint: 'Two hatches drop lemmings from both wings! BUILD (5) short bridges inward onto the floating crystal exit.',
+    total: 16, need: 11, time: 195, minRR: 42, defaultSkill: 'build',
+    hatch: [12, 29], hatch2: [52, 29], exit: [32, 17],
+    skills: { climb: 4, float: 6, bomb: 4, block: 6, build: 10, bash: 4, mine: 4, dig: 4 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 32, 3);
+      setRect(58, 4, 59, 32, 3);
+      setRect(6, 4, 57, 5, 6);         // molten floor across the entire bottom
+      // Symmetrical West & East spawn wings (surface y=25)
+      setRect(6, 22, 22, 23, 1);
+      setRect(6, 24, 22, 24, 2);
+      setRect(42, 22, 57, 23, 1);
+      setRect(42, 24, 57, 24, 2);
+      // Central Floating Crystal Sanctuary (surface y=17; drop 25->17 = 4.0u safe!)
+      setRect(26, 14, 38, 15, 1);
+      setRect(26, 16, 38, 16, 2);
+      // Narrow 3-cell lava gaps x=23..25 and x=39..41 -> 1 short Build or Blocker+Bridge saves both tribes!
+    },
+  },
+  {
+    tier: 'TAXING', biome: 'forge', name: 'PRESSURE CHAMBER',
+    hint: 'No Bashers! BLAST (3) the bulkhead, bounce off the Spring Pad, then MINE (7) down to the forge exit!',
+    total: 14, need: 10, time: 200, minRR: 45, defaultSkill: 'bomb',
+    hatch: [10, 29], exit: [14, 8],
+    springs: [[37, 17]],
+    skills: { climb: 4, float: 6, bomb: 8, block: 4, build: 6, bash: 0, mine: 8, dig: 4 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 32, 3);
+      setRect(58, 4, 59, 32, 3);
+      // Upper steel-floored pressure chamber
+      setRect(6, 22, 28, 23, 4);
+      setRect(6, 24, 24, 24, 2);
+      setRect(29, 22, 30, 30, 3);      // thin brick bulkhead (use Bomber!)
+      setRect(28, 31, 31, 31, 4);
+      // Mid steel spring shelf (drop 25->17 = 4.0u safe)
+      setRect(31, 15, 38, 16, 4);
+      // Lava cauldron below jump
+      setRect(39, 4, 46, 5, 6);
+      // East forge landing + thick mineable slope down to bottom floor
+      setRect(47, 15, 57, 16, 1);
+      setRect(47, 17, 57, 17, 2);
+      setRect(28, 8, 57, 15, 1);
+      // Steel sub-floor under exit hall so Miner emerges cleanly at exit level!
+      setRect(6, 4, 38, 5, 1);
+      setRect(6, 6, 38, 6, 4);
+      setRect(6, 7, 38, 7, 2);
+    },
+  },
+  // --- LEVELS 16–20: MAYHEM (High-stakes grand finale!) ---
+  {
+    tier: 'MAYHEM', biome: 'glacier', name: 'GLACIER EXPRESS',
+    hint: 'MAYHEM! Ride twin Spring Pads through a >>> One-Way Ice Wall into the Portal, then BASH (6) the exit gate!',
+    total: 16, need: 13, time: 185, minRR: 56, defaultSkill: 'bash',
+    hatch: [10, 29], exit: [22, 9],
+    springs: [[22, 17], [40, 19]],
+    portals: [{ in: [49, 21], out: [10, 9] }],
+    skills: { climb: 4, float: 6, bomb: 4, block: 4, build: 6, bash: 8, mine: 4, dig: 4 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 32, 3);
+      setRect(58, 4, 59, 32, 3);
+      setRect(29, 4, 57, 5, 6);        // frozen abyss hazard
+      // High ice launch peak
+      setRect(6, 23, 17, 24, 1);
+      setRect(6, 25, 17, 25, 2);
+      // Mid-west ice shelf (drop 26->17 = 4.5u safe; Spring at [22,17] lands at x=32, y=19!)
+      setRect(6, 15, 23, 15, 1);
+      setRect(6, 16, 23, 16, 2);
+      // Central Ice Spire (surface y=19)
+      setRect(30, 16, 41, 17, 1);
+      setRect(30, 18, 41, 18, 2);
+      setRect(35, 19, 37, 25, 7);      // >>> Right-only One-Way Ice Wall!
+      setRect(34, 26, 38, 26, 4);
+      // Far-east Portal cliff (Spring at [40,19] lands right at x=49, y=21!)
+      setRect(47, 19, 54, 20, 4);
+      // Lower Exit Sanctuary (Portal drops at [10,9], exit at [22,9])
+      setRect(6, 4, 28, 7, 1);
+      setRect(6, 8, 28, 8, 2);
+      setRect(16, 9, 17, 14, 3);       // final icy brick gate
+    },
+  },
+  {
+    tier: 'MAYHEM', biome: 'inferno', name: 'ABYSSAL LEAP',
+    hint: 'MAYHEM! Precision skills over a magma ocean — BLOCK (4) early and BUILD (5) across the volcanic spires!',
+    total: 15, need: 12, time: 195, minRR: 52, defaultSkill: 'block',
+    hatch: [10, 27], exit: [55, 25],
+    skills: { climb: 4, float: 6, bomb: 4, block: 3, build: 8, bash: 4, mine: 2, dig: 2 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 32, 3);
+      setRect(58, 4, 59, 32, 3);
+      setRect(6, 4, 57, 5, 6);         // full molten magma ocean
+      // West Obsidian Bastion (surface y=18)
+      setRect(6, 6, 18, 16, 1);
+      setRect(6, 17, 18, 17, 2);
+      // Spire 1 (surface y=21 — 6-cell lava gap x=19..24)
+      setRect(25, 6, 33, 19, 1);
+      setRect(25, 20, 33, 20, 2);
+      setRect(29, 21, 30, 26, 3);      // volcanic barrier
+      setRect(28, 27, 31, 27, 4);
+      // Spire 2 (surface y=24 — 6-cell lava gap x=34..39)
+      setRect(40, 6, 45, 22, 1);
+      setRect(40, 23, 45, 23, 2);
+      // East Inferno Citadel (surface y=25 — 4-cell gap x=46..49)
+      setRect(50, 6, 57, 23, 1);
+      setRect(50, 24, 57, 24, 2);
+    },
+  },
+  {
+    tier: 'MAYHEM', biome: 'sunken', name: 'THE SUNKEN LABYRINTH',
+    hint: 'MAYHEM! Twin hatches, opposite One-Way walls, a Portal shortcut, and a Spring Pad over the thermal vent!',
+    total: 16, need: 12, time: 210, minRR: 50, defaultSkill: 'bash',
+    hatch: [10, 30], hatch2: [54, 30], exit: [52, 9],
+    portals: [{ in: [32, 18], out: [10, 9] }],
+    springs: [[26, 9]],
+    skills: { climb: 4, float: 6, bomb: 4, block: 4, build: 8, bash: 8, mine: 4, dig: 4 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 33, 3);
+      setRect(58, 4, 59, 33, 3);
+      // Upper left & right ruin chambers (surface y=25)
+      setRect(6, 23, 24, 24, 1);
+      setRect(6, 25, 24, 25, 2);
+      setRect(18, 26, 20, 31, 7);      // >>> Left chamber right-only wall
+      setRect(40, 23, 57, 24, 1);
+      setRect(40, 25, 57, 25, 2);
+      setRect(43, 26, 45, 31, 8);      // <<< Right chamber left-only wall
+      // Mid central portal platform (drop 26->18 = 4.0u safe)
+      setRect(22, 16, 42, 16, 1);
+      setRect(22, 17, 42, 17, 2);
+      // Bottom temple floor with thermal lava vent in center (x=28..35 -> Spring at [26,9] vaults right over!)
+      setRect(6, 4, 27, 7, 1);
+      setRect(6, 8, 27, 8, 2);
+      setRect(28, 4, 35, 5, 6);
+      setRect(36, 4, 57, 7, 1);
+      setRect(36, 8, 57, 8, 2);
+      setRect(44, 9, 46, 14, 3);       // final sunken gate
+    },
+  },
+  {
+    tier: 'MAYHEM', biome: 'inferno', name: 'NO TIME TO WASTE',
+    hint: 'MAYHEM! High Release Rate & tight clock — BASH (6) fast, bridge the mid magma, and storm the >>> gate!',
+    total: 18, need: 14, time: 145, minRR: 66, defaultSkill: 'bash',
+    hatch: [10, 30], exit: [52, 8],
+    springs: [[38, 18]],
+    skills: { climb: 4, float: 6, bomb: 6, block: 4, build: 8, bash: 10, mine: 4, dig: 6 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 33, 3);
+      setRect(58, 4, 59, 33, 3);
+      // Top Rampart (surface y=27)
+      setRect(6, 25, 51, 25, 1);
+      setRect(6, 26, 51, 26, 2);
+      setRect(28, 27, 30, 32, 3);      // top brick gate
+      // Mid-Volcano Switchback (drop 27->18 = 4.5u safe; walks left!)
+      setRect(14, 16, 57, 16, 1);
+      setRect(14, 17, 57, 17, 2);
+      setRect(28, 16, 35, 17, 0);      // mid-tier gap (Spring at [38,18] facing left vaults cleanly to x=27!)
+      // Bottom Obsidian Floor (drop 18->8 = 5.0u safe; walks right!)
+      setRect(6, 4, 57, 6, 1);
+      setRect(6, 7, 57, 7, 2);
+      setRect(32, 8, 35, 14, 7);       // >>> Right-only Obsidian Gate!
+      setRect(31, 15, 36, 15, 4);
+    },
+  },
+  {
+    tier: 'MAYHEM', biome: 'astral', name: 'ASCENSION OF THE TRIBE',
+    hint: 'GRAND FINALE! Twin tribes spring inward to the Star Portal, warp skyward, bridge the Astral Rift & bash the Golden Gate!',
+    total: 20, need: 15, time: 240, minRR: 48, defaultSkill: 'block',
+    hatch: [10, 17], hatch2: [54, 17], exit: [53, 28],
+    springs: [[19, 14], [45, 14]],
+    portals: [{ in: [32, 17], out: [10, 25] }],
+    skills: { climb: 6, float: 8, bomb: 6, block: 6, build: 12, bash: 8, mine: 6, dig: 6 },
+    buildGrid(setRect) {
+      setRect(4, 2, 59, 3, 4);
+      setRect(4, 4, 5, 33, 3);
+      setRect(58, 4, 59, 33, 3);
+      // Astral energy void across bottom
+      setRect(21, 4, 43, 5, 6);
+      // Twin Lower Sanctuaries (surface y=14; Springs at [19,14] and [45,14] launch inward onto x=29 / x=35!)
+      setRect(6, 4, 20, 12, 1);
+      setRect(6, 13, 20, 13, 2);
+      setRect(44, 4, 57, 12, 1);
+      setRect(44, 13, 57, 13, 2);
+      // Central Star Platform (surface y=17; Portal at [32,17] warps everyone to [10,25]!)
+      setRect(26, 14, 38, 15, 1);
+      setRect(26, 16, 38, 16, 2);
+      // High Astral Skyway (surface y=25)
+      setRect(6, 22, 24, 23, 1);
+      setRect(6, 24, 24, 24, 2);
+      // Crown Temple (surface y=28; 8-cell starry rift x=25..32 -> 1 clean 12-step bridge!)
+      setRect(33, 25, 57, 26, 1);
+      setRect(33, 27, 57, 27, 2);
+      setRect(43, 28, 45, 33, 7);      // >>> Final Golden One-Way Gate!
+    },
+  },
 ];
 
 // Campaign & level runtime state
 let currentLevel = 0;
+let selectedTitleTier = 'FUN';
 let campaignScore = 0;
 let clearedLevels = [];
 let levelGrid = new Uint8Array(GRID_W * GRID_H);
 let skillsLeft = {};
 let selectedSkill = 'dig';
 let fastForward = false;
+let bgmEnabled = saved.get('bgm', false);
+let bgmStep = 0;
+let bgmTimer = 0;
 let releaseRate = 50;
 let nukeArmed = false;
 let nukeArmedTimer = 0;
@@ -713,22 +1012,78 @@ let keyboardAimY = 10;
 let lastMouseX = -999;
 let lastMouseY = -999;
 let callouts = [];
+let activeSprings = [];
+let activePortals = [];
+let currentDustVy = 0.22;
 
 // Three.js scene objects built once in build()
 const worldGroup = new THREE.Group();
 const terrainGroup = new THREE.Group();
 const propsGroup = new THREE.Group();
 const lemmingsGroup = new THREE.Group();
-let instDirt, instGrass, instBrick, instSteel, instPlank, instHazard;
-let matDirt, matGrass, matBrick, matSteel, matPlank, matHazard;
-let backWallMat, pillarMat, crystalMatA, crystalMatB;
+const gadgetsGroup = new THREE.Group();
+let instDirt, instGrass, instBrick, instSteel, instPlank, instHazard, instOneWayR, instOneWayL;
+let matDirt, matGrass, matGrassSide, matGrassTop, matBrick, matSteel, matPlank, matHazard, matOneWayR, matOneWayL;
+let backWallMat, pillarMat, crystalMatA, crystalMatB, sconceFlameMat, dustMat;
 let texHazard;
 let hatchGroup, hatchLeftFlap, hatchRightFlap, hatchOpenAmt = 0;
+let hatch2Group, hatch2LeftFlap, hatch2RightFlap, hatch2OpenAmt = 0;
 let exitGroup, exitPortalMesh, exitFlameL, exitFlameR;
 let reticleGroup, reticleRing;
 let previewGroup, previewMeshes = [];
 let ambientDust, dustPositions;
 let bgGroup = new THREE.Group();
+
+// Privacy-friendly GoatCounter analytics hook (no-ops offline or inside Game Vibes)
+function trackEvent(path, title) {
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ path, title, event: true });
+    }
+  } catch {}
+}
+
+// Enhanced synthesized SFX + optional classical-chiptune BGM
+function sfxSkill(skill) {
+  if (skill === 'climb') { sound(440, 0.08, 'triangle', 760, 0.14); setTimeout(() => sound(760, 0.07, 'triangle', 980, 0.1), 55); }
+  else if (skill === 'float') { sound(660, 0.14, 'sine', 990, 0.12); setTimeout(() => sound(880, 0.12, 'triangle', 1180, 0.08), 60); }
+  else if (skill === 'bomb') { sound(340, 0.08, 'sawtooth', 520, 0.13); setTimeout(() => sound(520, 0.06, 'square', 480, 0.09), 65); }
+  else if (skill === 'block') { sound(300, 0.07, 'square', 220, 0.13); setTimeout(() => sound(220, 0.09, 'square', 180, 0.11), 65); }
+  else if (skill === 'build') { sound(480, 0.06, 'triangle', 600, 0.13); setTimeout(() => sound(640, 0.06, 'triangle', 720, 0.1), 50); }
+  else if (skill === 'bash' || skill === 'mine' || skill === 'dig') { sound(420, 0.07, 'triangle', 620, 0.13); noise(0.06, 0.08, 1200); }
+  else sound(540, 0.09, 'triangle', 840, 0.14);
+}
+function sfxSpring() {
+  sound(220, 0.22, 'triangle', 760, 0.18);
+  setTimeout(() => sound(440, 0.18, 'sine', 1020, 0.11), 45);
+}
+function sfxPortal() {
+  sound(520, 0.18, 'sine', 1240, 0.14);
+  sound(390, 0.20, 'triangle', 920, 0.10);
+  setTimeout(() => sound(980, 0.14, 'sine', 1480, 0.10), 75);
+}
+function sfxVictory() {
+  const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+  notes.forEach((n, i) => setTimeout(() => sound(n, i === 4 ? 0.34 : 0.14, 'triangle', n * 1.01, 0.13), i * 85));
+}
+
+// Charming baroque-inspired retro chiptune loop (C major / A minor arcade feel)
+const BGM_LEAD = [523, 659, 784, 659, 880, 784, 659, 587, 523, 587, 659, 784, 659, 587, 523, 0,
+                  587, 698, 880, 784, 698, 659, 587, 523, 494, 587, 784, 659, 587, 494, 523, 0];
+const BGM_BASS = [261, 0, 196, 0, 220, 0, 196, 0, 174, 0, 196, 0, 261, 0, 196, 0,
+                  293, 0, 220, 0, 174, 0, 261, 0, 196, 0, 247, 0, 196, 0, 261, 0];
+function tickBgm(dt) {
+  if (!bgmEnabled || state !== 'playing' || levelBannerActive) return;
+  bgmTimer -= dt;
+  if (bgmTimer <= 0) {
+    bgmTimer = fastForward ? 0.14 : 0.20;
+    const f = BGM_LEAD[bgmStep % BGM_LEAD.length];
+    const b = BGM_BASS[bgmStep % BGM_BASS.length];
+    if (f) sound(f, 0.14, 'triangle', f, 0.042);
+    if (b) sound(b, 0.17, 'sine', b, 0.036);
+    bgmStep++;
+  }
+}
 
 // Particle burst pool (debris, sparkles, splat)
 const MAX_PARTICLES = 260;
@@ -850,6 +1205,28 @@ function makeTerrainTexture(kind) {
       for (let x = 0; x <= size; x += 16) g.lineTo(x, y + 6 + Math.sin(x / size * Math.PI * 4) * 5);
       g.lineTo(size, y + 14); g.lineTo(0, y + 14); g.closePath();
       g.fill();
+    }
+  } else if (kind === 'onewayR' || kind === 'onewayL') {
+    const stone = dark ? mixCol(PALETTE.muted, PALETTE.background, 0.25) : mixCol(PALETTE.muted, PALETTE.foreground, 0.2);
+    const trim = dark ? mixCol(PALETTE.foreground, PALETTE.muted, 0.5) : mixCol(PALETTE.background, PALETTE.foreground, 0.45);
+    const arrow = col(kind === 'onewayR' ? PALETTE.yellow : PALETTE.cyan);
+    g.fillStyle = cssCol(stone);
+    g.fillRect(0, 0, size, size);
+    g.strokeStyle = cssCol(trim);
+    g.lineWidth = 6;
+    g.strokeRect(4, 4, size - 8, size - 8);
+    // Crisp glowing directional chevrons (>>> or <<<)
+    g.strokeStyle = cssCol(arrow);
+    g.lineWidth = 10;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    const dir = kind === 'onewayR' ? 1 : -1;
+    for (const cx of [40, 76]) {
+      g.beginPath();
+      g.moveTo(cx - dir * 16, 30);
+      g.lineTo(cx + dir * 14, 64);
+      g.lineTo(cx - dir * 16, 98);
+      g.stroke();
     }
   }
 
@@ -975,7 +1352,7 @@ function createLemmingMesh() {
 // Build reusable 3D props (Sky Hatch, Exit Temple, Background Diorama, Reticle, Particle Pool)
 function build() {
   scene.add(worldGroup);
-  worldGroup.add(bgGroup, terrainGroup, propsGroup, lemmingsGroup);
+  worldGroup.add(bgGroup, terrainGroup, propsGroup, gadgetsGroup, lemmingsGroup);
 
   // Procedural terrain materials
   const texDirt = makeTerrainTexture('dirt');
@@ -984,15 +1361,19 @@ function build() {
   const texBrick = makeTerrainTexture('brick');
   const texSteel = makeTerrainTexture('steel');
   const texPlank = makeTerrainTexture('plank');
+  const texOneWayR = makeTerrainTexture('onewayR');
+  const texOneWayL = makeTerrainTexture('onewayL');
   texHazard = makeTerrainTexture('hazard');
 
   matDirt = new THREE.MeshStandardMaterial({ map: texDirt, roughness: 0.88, metalness: 0.04 });
-  const matGrassSide = new THREE.MeshStandardMaterial({ map: texGrassSide, roughness: 0.78, metalness: 0.04 });
-  const matGrassTop = new THREE.MeshStandardMaterial({ map: texGrassTop, roughness: 0.74, metalness: 0.04 });
+  matGrassSide = new THREE.MeshStandardMaterial({ map: texGrassSide, roughness: 0.78, metalness: 0.04 });
+  matGrassTop = new THREE.MeshStandardMaterial({ map: texGrassTop, roughness: 0.74, metalness: 0.04 });
   matGrass = [matGrassSide, matGrassSide, matGrassTop, matDirt, matGrassSide, matGrassSide];
   matBrick = new THREE.MeshStandardMaterial({ map: texBrick, roughness: 0.72, metalness: 0.08 });
   matSteel = new THREE.MeshStandardMaterial({ map: texSteel, roughness: 0.35, metalness: 0.55 });
   matPlank = new THREE.MeshStandardMaterial({ map: texPlank, roughness: 0.65, metalness: 0.05 });
+  matOneWayR = new THREE.MeshStandardMaterial({ map: texOneWayR, emissive: col(PALETTE.yellow), emissiveIntensity: _light ? 0.06 : 0.16, roughness: 0.55 });
+  matOneWayL = new THREE.MeshStandardMaterial({ map: texOneWayL, emissive: col(PALETTE.cyan), emissiveIntensity: _light ? 0.06 : 0.16, roughness: 0.55 });
   matHazard = new THREE.MeshStandardMaterial({
     map: texHazard,
     emissive: col(PALETTE.red),
@@ -1020,6 +1401,8 @@ function build() {
   instSteel = makeInst(cellGeo, matSteel);
   instPlank = makeInst(plankGeo, matPlank);
   instHazard = makeInst(hazGeo, matHazard, false);
+  instOneWayR = makeInst(cellGeo, matOneWayR);
+  instOneWayL = makeInst(cellGeo, matOneWayL);
 
   // Diorama plinth base & recessed atmospheric cavern backdrop
   const plinthMat = new THREE.MeshStandardMaterial({
@@ -1090,7 +1473,7 @@ function build() {
 
   // Wall-mounted cavern sconces along background columns
   const sconceMat = new THREE.MeshStandardMaterial({ color: mixCol(PALETTE.muted, PALETTE.foreground, 0.2), roughness: 0.5, metalness: 0.4 });
-  const sconceFlameMat = new THREE.MeshStandardMaterial({
+  sconceFlameMat = new THREE.MeshStandardMaterial({
     color: col(PALETTE.yellow), emissive: col(PALETTE.orange),
     emissiveIntensity: _light ? 0.35 : 1.1, roughness: 0.2,
   });
@@ -1106,8 +1489,8 @@ function build() {
     bgGroup.add(sg);
   }
 
-  // Ambient floating cavern spores
-  const dustCount = 90;
+  // Ambient floating cavern spores / snow / embers / bubbles
+  const dustCount = 120;
   dustPositions = new Float32Array(dustCount * 3);
   for (let i = 0; i < dustCount; i++) {
     dustPositions[i * 3] = (random() - 0.5) * WORLD_W;
@@ -1116,16 +1499,16 @@ function build() {
   }
   const dustGeo = new THREE.BufferGeometry();
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
-  ambientDust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+  dustMat = new THREE.PointsMaterial({
     color: _light ? col(PALETTE.muted) : col(PALETTE.accent),
-    size: 0.12,
+    size: 0.14,
     transparent: true,
-    opacity: _light ? 0.32 : 0.45,
-  }));
+    opacity: _light ? 0.38 : 0.52,
+  });
+  ambientDust = new THREE.Points(dustGeo, dustMat);
   bgGroup.add(ambientDust);
 
-  // Sky Hatch (Entrance) sculpted mechanical box with swinging trapdoor flaps
-  hatchGroup = new THREE.Group();
+  // Sky Hatch builder (supports single or twin sky-hatches!)
   const hatchShellMat = new THREE.MeshStandardMaterial({
     color: mixCol(PALETTE.muted, PALETTE.foreground, _light ? 0.2 : 0.28),
     roughness: 0.4, metalness: 0.45,
@@ -1134,24 +1517,26 @@ function build() {
     color: col(PALETTE.cyan), emissive: col(PALETTE.cyan),
     emissiveIntensity: _light ? 0.35 : 1.0, roughness: 0.2,
   });
-  const hatchTop = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.5, 1.8), hatchShellMat);
-  hatchTop.position.y = 0.55;
-  hatchTop.castShadow = true;
-  const hatchCore = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.32, 1.3), hatchGlowMat);
-  hatchCore.position.y = 0.25;
-  hatchLeftFlap = new THREE.Group();
-  hatchLeftFlap.position.set(-0.75, 0.12, 0);
-  const flapGeo = new THREE.BoxGeometry(0.75, 0.14, 1.5);
-  const flapL = new THREE.Mesh(flapGeo, hatchShellMat);
-  flapL.position.x = 0.37;
-  hatchLeftFlap.add(flapL);
-  hatchRightFlap = new THREE.Group();
-  hatchRightFlap.position.set(0.75, 0.12, 0);
-  const flapR = new THREE.Mesh(flapGeo, hatchShellMat);
-  flapR.position.x = -0.37;
-  hatchRightFlap.add(flapR);
-  hatchGroup.add(hatchTop, hatchCore, hatchLeftFlap, hatchRightFlap);
-  propsGroup.add(hatchGroup);
+  const makeHatch = () => {
+    const g = new THREE.Group();
+    const top = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.5, 1.8), hatchShellMat);
+    top.position.y = 0.55; top.castShadow = true;
+    const core = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.32, 1.3), hatchGlowMat);
+    core.position.y = 0.25;
+    const flapGeo = new THREE.BoxGeometry(0.75, 0.14, 1.5);
+    const lf = new THREE.Group(); lf.position.set(-0.75, 0.12, 0);
+    const fl = new THREE.Mesh(flapGeo, hatchShellMat); fl.position.x = 0.37; lf.add(fl);
+    const rf = new THREE.Group(); rf.position.set(0.75, 0.12, 0);
+    const fr = new THREE.Mesh(flapGeo, hatchShellMat); fr.position.x = -0.37; rf.add(fr);
+    g.add(top, core, lf, rf);
+    propsGroup.add(g);
+    return { g, lf, rf };
+  };
+  const h1 = makeHatch();
+  hatchGroup = h1.g; hatchLeftFlap = h1.lf; hatchRightFlap = h1.rf;
+  const h2 = makeHatch();
+  hatch2Group = h2.g; hatch2LeftFlap = h2.lf; hatch2RightFlap = h2.rf;
+  hatch2Group.visible = false;
 
   // Exit Temple Archway with glowing portal & twin lantern flames
   exitGroup = new THREE.Group();
@@ -1309,6 +1694,10 @@ function build() {
     e.stopPropagation();
     if (state === 'playing') loadLevel(currentLevel);
   });
+  $('btn-bgm').addEventListener('click', e => {
+    e.stopPropagation();
+    toggleBgm();
+  });
   $('btn-nuke').addEventListener('click', e => {
     e.stopPropagation();
     if (state === 'playing') triggerNuke();
@@ -1362,33 +1751,49 @@ function renderTitleLevelPicks() {
   const wrap = $('title-levels');
   if (!wrap) return;
   wrap.innerHTML = '';
+  selectedTitleTier = LEVELS[currentLevel]?.tier ?? selectedTitleTier;
   const tiers = [
     { key: 'FUN', cls: 'fun' },
     { key: 'TRICKY', cls: 'tricky' },
     { key: 'TAXING', cls: 'taxing' },
+    { key: 'MAYHEM', cls: 'mayhem' },
   ];
+  const tabs = document.createElement('div');
+  tabs.className = 'tier-tabs';
   for (const t of tiers) {
-    const row = document.createElement('div');
-    row.className = 'tier-row';
-    const tag = document.createElement('span');
-    tag.className = `tier-tag ${t.cls}`;
-    tag.textContent = t.key;
-    row.appendChild(tag);
-    LEVELS.forEach((lvl, idx) => {
-      if (lvl.tier !== t.key) return;
-      const btn = document.createElement('button');
-      btn.className = 'lvl-pick' + (idx === currentLevel ? ' selected' : '') + (clearedLevels.includes(idx) ? ' cleared' : '');
-      btn.textContent = `${idx + 1}. ${lvl.name}`;
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        currentLevel = idx;
-        renderTitleLevelPicks();
-        loadLevel(currentLevel);
-      });
-      row.appendChild(btn);
+    const tierLvls = LEVELS.map((l, i) => ({ l, i })).filter(x => x.l.tier === t.key);
+    const doneCnt = tierLvls.filter(x => clearedLevels.includes(x.i)).length;
+    const tab = document.createElement('button');
+    tab.className = `tier-tab ${t.cls}` + (selectedTitleTier === t.key ? ' active' : '');
+    tab.textContent = `${t.key} (${doneCnt}/${tierLvls.length})`;
+    tab.addEventListener('click', e => {
+      e.stopPropagation();
+      selectedTitleTier = t.key;
+      currentLevel = tierLvls[0].i;
+      renderTitleLevelPicks();
+      loadLevel(currentLevel);
+      sound(540, 0.05, 'triangle', 660, 0.07);
     });
-    wrap.appendChild(row);
+    tabs.appendChild(tab);
   }
+  wrap.appendChild(tabs);
+
+  const grid = document.createElement('div');
+  grid.className = 'lvl-grid';
+  LEVELS.forEach((lvl, idx) => {
+    if (lvl.tier !== selectedTitleTier) return;
+    const btn = document.createElement('button');
+    btn.className = 'lvl-pick' + (idx === currentLevel ? ' selected' : '') + (clearedLevels.includes(idx) ? ' cleared' : '');
+    btn.textContent = `${idx + 1}. ${lvl.name}`;
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      currentLevel = idx;
+      renderTitleLevelPicks();
+      loadLevel(currentLevel);
+    });
+    grid.appendChild(btn);
+  });
+  wrap.appendChild(grid);
   const freshBtn = $('btn-fresh');
   if (freshBtn) freshBtn.style.display = (!FIXED_SEED && (currentLevel > 0 || clearedLevels.length > 0)) ? 'inline-block' : 'none';
 }
@@ -1458,12 +1863,25 @@ function setCell(gx, gy, val) {
   if (gx < 0 || gx >= GRID_W || gy < 0 || gy >= GRID_H) return;
   levelGrid[gy * GRID_W + gx] = val;
 }
-function isSolid(gx, gy) { const c = getCell(gx, gy); return c >= 1 && c <= 5; }
-function isDestructible(gx, gy) { const c = getCell(gx, gy); return c === 1 || c === 2 || c === 3 || c === 5; }
+function isSolid(gx, gy) { const c = getCell(gx, gy); return (c >= 1 && c <= 5) || c === 7 || c === 8; }
+function isDestructible(gx, gy, dir = 0) {
+  const c = getCell(gx, gy);
+  if (c === 1 || c === 2 || c === 3 || c === 5) return true;
+  if (c === 7 && dir === 1) return true;
+  if (c === 8 && dir === -1) return true;
+  return false;
+}
+function isSteelOrWrongWay(gx, gy, dir = 0) {
+  const c = getCell(gx, gy);
+  if (c === 4) return true;
+  if (c === 7 && dir !== 1) return true;
+  if (c === 8 && dir !== -1) return true;
+  return false;
+}
 function isHazard(gx, gy) { return getCell(gx, gy) === 6; }
 
 function rebuildTerrainInstances() {
-  let cDirt = 0, cGrass = 0, cBrick = 0, cSteel = 0, cPlank = 0, cHaz = 0;
+  let cDirt = 0, cGrass = 0, cBrick = 0, cSteel = 0, cPlank = 0, cHaz = 0, cOwR = 0, cOwL = 0;
   for (let gy = 0; gy < GRID_H; gy++) {
     const wy = gridToWorldY(gy);
     for (let gx = 0; gx < GRID_W; gx++) {
@@ -1486,6 +1904,8 @@ function rebuildTerrainInstances() {
       else if (val === 4) instSteel.setMatrixAt(cSteel++, _dummy.matrix);
       else if (val === 5) instPlank.setMatrixAt(cPlank++, _dummy.matrix);
       else if (val === 6) instHazard.setMatrixAt(cHaz++, _dummy.matrix);
+      else if (val === 7) instOneWayR.setMatrixAt(cOwR++, _dummy.matrix);
+      else if (val === 8) instOneWayL.setMatrixAt(cOwL++, _dummy.matrix);
     }
   }
   instDirt.count = cDirt; instDirt.instanceMatrix.needsUpdate = true;
@@ -1494,6 +1914,8 @@ function rebuildTerrainInstances() {
   instSteel.count = cSteel; instSteel.instanceMatrix.needsUpdate = true;
   instPlank.count = cPlank; instPlank.instanceMatrix.needsUpdate = true;
   instHazard.count = cHaz; instHazard.instanceMatrix.needsUpdate = true;
+  instOneWayR.count = cOwR; instOneWayR.instanceMatrix.needsUpdate = true;
+  instOneWayL.count = cOwL; instOneWayL.instanceMatrix.needsUpdate = true;
 }
 
 function spawnParticles(x, y, hex, count = 12, speed = 4.2, upward = 2.0) {
@@ -1531,6 +1953,61 @@ function applyBiome(biomeKey) {
     crystalMatB.emissive.copy(cb);
   }
   if (rimLight) rimLight.color.copy(b.rim());
+  if (matDirt && b.dirtTint) matDirt.color.copy(b.dirtTint());
+  if (matGrassTop && b.grassTint) matGrassTop.color.copy(b.grassTint());
+  if (matGrassSide && b.grassTint) matGrassSide.color.copy(b.grassTint());
+  if (dustMat && b.dustCol) dustMat.color.copy(b.dustCol());
+  if (sconceFlameMat && b.flame) sconceFlameMat.emissive.copy(b.flame());
+  currentDustVy = b.dustVy ?? 0.22;
+}
+
+function buildLevelGadgets(lvl) {
+  while (gadgetsGroup.children.length) gadgetsGroup.remove(gadgetsGroup.children[0]);
+  activeSprings = [];
+  activePortals = [];
+
+  // 3D Coiled Spring Bounce Pads
+  if (Array.isArray(lvl.springs)) {
+    const baseMat = new THREE.MeshStandardMaterial({ color: col(PALETTE.muted), roughness: 0.4, metalness: 0.5 });
+    const padMat = new THREE.MeshStandardMaterial({ color: col(PALETTE.yellow), emissive: col(PALETTE.orange), emissiveIntensity: _light ? 0.14 : 0.45, roughness: 0.35 });
+    const coilMat = new THREE.MeshStandardMaterial({ color: col(PALETTE.green), emissive: col(PALETTE.green), emissiveIntensity: _light ? 0.12 : 0.35, roughness: 0.35 });
+    for (const [sgx, sgy] of lvl.springs) {
+      const g = new THREE.Group();
+      const wx = gridToWorldX(sgx), wy = sgy * CELL;
+      g.position.set(wx, wy, 0.22);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.12, 1.1), baseMat);
+      base.position.y = 0.06;
+      const coil = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.26, 10), coilMat);
+      coil.position.y = 0.22;
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.16, 1.15), padMat);
+      cap.position.y = 0.38;
+      g.add(base, coil, cap);
+      gadgetsGroup.add(g);
+      activeSprings.push({ x: wx, y: wy, group: g, cap, coil, bounce: 0 });
+    }
+  }
+
+  // 3D Swirling Arcane Teleporter Portals
+  if (Array.isArray(lvl.portals)) {
+    const ringGeo = new THREE.TorusGeometry(0.56, 0.09, 10, 24);
+    const coreGeo = new THREE.CircleGeometry(0.48, 20);
+    const inRingMat = new THREE.MeshStandardMaterial({ color: col(PALETTE.magenta), emissive: col(PALETTE.magenta), emissiveIntensity: _light ? 0.3 : 1.0, roughness: 0.2 });
+    const inCoreMat = new THREE.MeshBasicMaterial({ color: col(PALETTE.magenta), transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+    const outRingMat = new THREE.MeshStandardMaterial({ color: col(PALETTE.cyan), emissive: col(PALETTE.cyan), emissiveIntensity: _light ? 0.3 : 1.0, roughness: 0.2 });
+    const outCoreMat = new THREE.MeshBasicMaterial({ color: col(PALETTE.cyan), transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+    for (const p of lvl.portals) {
+      const inX = gridToWorldX(p.in[0]), inY = p.in[1] * CELL;
+      const outX = gridToWorldX(p.out[0]), outY = p.out[1] * CELL;
+      const gIn = new THREE.Group();
+      gIn.position.set(inX, inY + 0.65, 0.28);
+      gIn.add(new THREE.Mesh(ringGeo, inRingMat), new THREE.Mesh(coreGeo, inCoreMat));
+      const gOut = new THREE.Group();
+      gOut.position.set(outX, outY + 0.65, 0.28);
+      gOut.add(new THREE.Mesh(ringGeo, outRingMat), new THREE.Mesh(coreGeo, outCoreMat));
+      gadgetsGroup.add(gIn, gOut);
+      activePortals.push({ inX, inY, outX, outY, gIn, gOut });
+    }
+  }
 }
 
 function addCallout(x, y, text, colorVar = '--yellow', duration = 1.05) {
@@ -1607,10 +2084,18 @@ function loadLevel(idx) {
   levelWonStats = null;
   $('banner').classList.remove('show');
 
-  // Place Hatch and Exit Temple
+  // Place Sky Hatch(es), Exit Temple & Level Gadgets
   hatchGroup.position.set(gridToWorldX(lvl.hatch[0]), lvl.hatch[1] * CELL, 0);
+  if (lvl.hatch2) {
+    hatch2Group.visible = true;
+    hatch2Group.position.set(gridToWorldX(lvl.hatch2[0]), lvl.hatch2[1] * CELL, 0);
+  } else {
+    hatch2Group.visible = false;
+  }
   exitGroup.position.set(gridToWorldX(lvl.exit[0]), lvl.exit[1] * CELL, 0);
   hatchOpenAmt = 0;
+  hatch2OpenAmt = 0;
+  buildLevelGadgets(lvl);
 
   // Reset level counters & skills
   skillsLeft = { ...lvl.skills };
@@ -1633,6 +2118,7 @@ function loadLevel(idx) {
   updateHudUI();
   if (state === 'playing') {
     addCallout(hatchGroup.position.x, hatchGroup.position.y - 0.6, "LET'S GO!", '--green', 1.25);
+    trackEvent(`/play/level-${idx + 1}`, `Play Level ${idx + 1}: ${lvl.name}`);
   }
 }
 
@@ -1658,6 +2144,13 @@ function toggleFastForward() {
   updateDockUI();
 }
 
+function toggleBgm() {
+  bgmEnabled = !bgmEnabled;
+  if (!FIXED_SEED) saved.set('bgm', bgmEnabled);
+  sound(bgmEnabled ? 660 : 330, 0.07, 'triangle', bgmEnabled ? 880 : 220, 0.08);
+  updateDockUI();
+}
+
 function updateDockUI() {
   for (const btn of document.querySelectorAll('.skill-btn[data-skill]')) {
     const sk = btn.dataset.skill;
@@ -1668,6 +2161,7 @@ function updateDockUI() {
   }
   $('rr-val').textContent = releaseRate;
   $('btn-fast').classList.toggle('active', fastForward);
+  $('btn-bgm').classList.toggle('active', bgmEnabled);
   $('btn-nuke').classList.toggle('active', nukeArmed || nuked);
   $('lbl-nuke').textContent = nukeArmed ? 'Sure?' : 'Nuke';
 }
@@ -1700,10 +2194,12 @@ function updateHudUI() {
 function spawnLemming() {
   const lvl = LEVELS[currentLevel];
   spawnedCount++;
+  const useSecond = Boolean(lvl.hatch2 && spawnedCount % 2 === 0);
+  const src = useSecond ? lvl.hatch2 : lvl.hatch;
   const mesh = createLemmingMesh();
   mesh.scale.setScalar(1.26);
-  const sx = gridToWorldX(lvl.hatch[0]);
-  const sy = lvl.hatch[1] * CELL - 0.1;
+  const sx = gridToWorldX(src[0]);
+  const sy = src[1] * CELL - 0.1;
   mesh.position.set(sx, sy, 0.28);
   lemmingsGroup.add(mesh);
 
@@ -1711,7 +2207,7 @@ function spawnLemming() {
     id: spawnedCount,
     x: sx, y: sy,
     vx: 0, vy: 0,
-    dir: 1,
+    dir: useSecond ? -1 : 1,
     action: 'fall',
     fallStartY: sy,
     isClimber: false,
@@ -1719,6 +2215,7 @@ function spawnLemming() {
     umbrellaOpen: false,
     bombTimer: 0,
     lastBombDigit: 6,
+    portalCooldown: 0,
     timer: 0,
     stepsLeft: 0,
     animPhase: random() * 6.28,
@@ -1726,9 +2223,9 @@ function spawnLemming() {
     mesh,
   };
   lemmings.push(lem);
-  hatchOpenAmt = 1.0;
+  if (useSecond) hatch2OpenAmt = 1.0; else hatchOpenAmt = 1.0;
   if (spawnedCount === 1) addCallout(sx, sy - 0.3, "LET'S GO!", '--green', 1.15);
-  sound(320, 0.08, 'triangle', 490, 0.08);
+  sound(useSecond ? 370 : 320, 0.08, 'triangle', useSecond ? 540 : 490, 0.08);
 }
 
 function explodeLemming(lem) {
@@ -1848,7 +2345,7 @@ function assignSkillTo(lem, skill) {
   if (applied) {
     skillsLeft[skill]--;
     spawnParticles(lem.x, lem.y + 0.65, PALETTE.accent, 12, 3.2, 1.5);
-    sound(540, 0.09, 'triangle', 840, 0.15);
+    sfxSkill(skill);
     updateDockUI();
     updateHudUI();
     return true;
@@ -1908,10 +2405,10 @@ function advanceAfterClear() {
     sound(523, 0.1, 'triangle', 784, 0.14);
   } else {
     clearCampaignState();
-    const totalSavedAll = Math.floor(score / 100);
+    trackEvent('/victory', 'Campaign Victory: All 20 Levels Cleared');
     endRound(true, {
-      title: 'ALL TRIBES SAVED!',
-      detail: `All ${LEVELS.length} dioramas cleared · Final Score ${formatScore(score)}`,
+      title: 'ALL 20 DIORAMAS CLEARED!',
+      detail: `From Fun to Mayhem conquered · Final Score ${formatScore(score)}`,
     });
   }
 }
@@ -1943,9 +2440,47 @@ function stepLemming(lem, dt) {
   }
 
   // Check exit arrival while grounded
-  if (lem.action !== 'fall' && Math.abs(lem.x - exitX) < 0.72 && Math.abs(lem.y - exitY) < 1.05) {
+  if (lem.action !== 'fall' && lem.action !== 'spring' && Math.abs(lem.x - exitX) < 0.72 && Math.abs(lem.y - exitY) < 1.05) {
     saveLemming(lem);
     return;
+  }
+
+  // Arcane Teleporter warp check
+  if (lem.portalCooldown > 0) lem.portalCooldown -= dt;
+  if (lem.portalCooldown <= 0 && lem.action !== 'block') {
+    for (const p of activePortals) {
+      if (Math.abs(lem.x - p.inX) < 0.62 && Math.abs(lem.y - p.inY) < 0.95) {
+        spawnParticles(p.inX, p.inY + 0.65, PALETTE.magenta, 16, 4.4, 2.0);
+        lem.x = p.outX;
+        lem.y = p.outY;
+        lem.mesh.position.set(p.outX, p.outY, 0.28);
+        lem.vx = 0; lem.vy = 0;
+        lem.fallStartY = p.outY;
+        lem.action = 'fall';
+        lem.portalCooldown = 1.4;
+        spawnParticles(p.outX, p.outY + 0.65, PALETTE.cyan, 18, 4.8, 2.2);
+        sfxPortal();
+        addCallout(p.outX, p.outY + 1.5, 'WARP!', '--cyan', 0.85);
+        return;
+      }
+    }
+  }
+
+  // Spring Bounce Pad trigger check (smooth 120 Hz ballistic arc!)
+  if (lem.action === 'walk') {
+    for (const sp of activeSprings) {
+      if (Math.abs(lem.x - sp.x) < 0.45 && Math.abs(lem.y - sp.y) < 0.55) {
+        lem.action = 'spring';
+        lem.vx = lem.dir * 5.6;
+        lem.vy = 10.6;
+        lem.fallStartY = lem.y;
+        sp.bounce = 1.0;
+        spawnParticles(sp.x, sp.y + 0.35, PALETTE.yellow, 12, 4.0, 3.0);
+        sfxSpring();
+        addCallout(sp.x, sp.y + 1.4, 'BOING!', '--yellow', 0.75);
+        return;
+      }
+    }
   }
 
   const gx = worldToGridX(lem.x);
@@ -1955,6 +2490,36 @@ function stepLemming(lem, dt) {
   // Hazard or void check
   if (lem.y < -0.6) { killLemming(lem, 'void'); return; }
   if (isHazard(gx, gyFoot) || isHazard(gx, gyBelow)) { killLemming(lem, 'hazard'); return; }
+
+  // Smooth 120 Hz ballistic Spring Pad flight!
+  if (lem.action === 'spring') {
+    lem.vy -= FALL_GRAVITY * dt;
+    const nextX = lem.x + lem.vx * dt;
+    const nextY = lem.y + lem.vy * dt;
+    const ngx = worldToGridX(nextX + lem.dir * 0.2);
+    const ngy = worldToGridY(nextY + 0.1);
+    if (isHazard(ngx, ngy)) { lem.x = nextX; lem.y = nextY; killLemming(lem, 'hazard'); return; }
+    // Bounce off side wall mid-air
+    if (isSolid(ngx, worldToGridY(lem.y + 0.45))) {
+      lem.vx = -lem.vx * 0.45;
+      lem.dir = -lem.dir;
+    } else {
+      lem.x = nextX;
+    }
+    // Land cleanly on top of a platform while descending
+    if (lem.vy < 0 && isSolid(worldToGridX(lem.x), worldToGridY(nextY))) {
+      const landGy = worldToGridY(nextY);
+      lem.y = (landGy + 1) * CELL;
+      lem.vx = 0; lem.vy = 0;
+      lem.fallStartY = lem.y;
+      lem.action = 'walk';
+      sound(280, 0.05, 'triangle', 200, 0.06);
+    } else {
+      lem.y = nextY;
+      if (lem.vy <= 0) lem.fallStartY = Math.max(lem.fallStartY, lem.y);
+    }
+    return;
+  }
 
   if (lem.action === 'fall') {
     if (lem.isFloater && (lem.fallStartY - lem.y > 1.1 || lem.umbrellaOpen)) {
@@ -2055,8 +2620,7 @@ function stepLemming(lem, dt) {
       const tx = gx + lem.dir;
       let hitSteel = false, carved = false;
       for (let dy = 0; dy <= 2; dy++) {
-        const c = getCell(tx, gyFoot + dy);
-        if (c === 4) { hitSteel = true; break; }
+        if (isSteelOrWrongWay(tx, gyFoot + dy, lem.dir)) { hitSteel = true; break; }
       }
       if (hitSteel) {
         sound(1250, 0.08, 'square', 920, 0.11);
@@ -2066,7 +2630,7 @@ function stepLemming(lem, dt) {
         return;
       }
       for (let dy = 0; dy <= 2; dy++) {
-        if (isDestructible(tx, gyFoot + dy)) {
+        if (isDestructible(tx, gyFoot + dy, lem.dir)) {
           setCell(tx, gyFoot + dy, 0);
           carved = true;
         }
@@ -2080,7 +2644,7 @@ function stepLemming(lem, dt) {
         // Check if another column right ahead has destructible rock; otherwise break out cleanly
         let moreAhead = false;
         for (let dy = 0; dy <= 2; dy++) {
-          if (isDestructible(tx + lem.dir, gyFoot + dy)) moreAhead = true;
+          if (isDestructible(tx + lem.dir, gyFoot + dy, lem.dir)) moreAhead = true;
         }
         if (moreAhead) {
           lem.x = gridToWorldX(tx);
@@ -2106,8 +2670,8 @@ function stepLemming(lem, dt) {
       const ty = gyFoot - 1;
       let hitSteelWall = false, hitSteelFloor = false, carved = false;
       const cells = [[tx, ty], [tx, ty + 1], [tx, ty + 2], [tx, ty + 3], [gx, ty]];
-      if (getCell(tx, ty + 1) === 4 || getCell(tx, ty + 2) === 4) hitSteelWall = true;
-      else if (getCell(tx, ty) === 4 || getCell(gx, ty) === 4) hitSteelFloor = true;
+      if (isSteelOrWrongWay(tx, ty + 1, lem.dir) || isSteelOrWrongWay(tx, ty + 2, lem.dir)) hitSteelWall = true;
+      else if (isSteelOrWrongWay(tx, ty, lem.dir) || isSteelOrWrongWay(gx, ty, lem.dir)) hitSteelFloor = true;
       if (hitSteelWall || hitSteelFloor) {
         sound(1250, 0.08, 'square', 920, 0.11);
         spawnParticles(gridToWorldX(tx), lem.y + 0.35, PALETTE.cyan, 10, 3.8, 1.8);
@@ -2116,7 +2680,7 @@ function stepLemming(lem, dt) {
         return;
       }
       for (const [cx, cy] of cells) {
-        if (isDestructible(cx, cy)) { setCell(cx, cy, 0); carved = true; }
+        if (isDestructible(cx, cy, lem.dir)) { setCell(cx, cy, 0); carved = true; }
       }
       if (carved) {
         rebuildTerrainInstances();
@@ -2142,9 +2706,8 @@ function stepLemming(lem, dt) {
       lem.timer = 0.27;
       let hitSteel = false, hasSolid = false;
       for (let dx = -1; dx <= 1; dx++) {
-        const c = getCell(gx + dx, gyBelow);
-        if (c === 4) { hitSteel = true; break; }
-        if (c >= 1 && c <= 5) hasSolid = true;
+        if (isSteelOrWrongWay(gx + dx, gyBelow, 0)) { hitSteel = true; break; }
+        if (isSolid(gx + dx, gyBelow)) hasSolid = true;
       }
       if (hitSteel) {
         sound(1200, 0.08, 'square', 880, 0.11);
@@ -2227,6 +2790,7 @@ function update(dt) {
   if (wasPressed('rrDown')) changeReleaseRate(-8);
   if (wasPressed('rrUp')) changeReleaseRate(8);
   if (wasPressed('fast')) toggleFastForward();
+  if (wasPressed('bgm')) toggleBgm();
   if (wasPressed('retry')) { loadLevel(currentLevel); return; }
   if (wasPressed('nuke')) triggerNuke();
 
@@ -2308,15 +2872,13 @@ function update(dt) {
         levelBannerActive = true;
         levelWonStats = { saved: savedCount, total: lvl.total, timeBonus };
         const pct = Math.round((savedCount / lvl.total) * 100);
-        $('banner-title').textContent = currentLevel + 1 < LEVELS.length ? `LEVEL ${currentLevel + 1} CLEAR!` : 'CITADEL CONQUERED!';
+        $('banner-title').textContent = currentLevel + 1 < LEVELS.length ? `LEVEL ${currentLevel + 1} CLEAR!` : 'MAYHEM CONQUERED!';
         $('banner-detail').textContent = `Saved ${savedCount}/${lvl.total} (${pct}%) · +${timeBonus} time bonus`;
         $('btn-next').textContent = currentLevel + 1 < LEVELS.length ? 'NEXT LEVEL' : 'FINISH CAMPAIGN';
         $('banner').classList.add('show');
         updateHudUI();
-        // Victory chord
-        sound(523, 0.14, 'triangle', 523, 0.14);
-        setTimeout(() => sound(659, 0.16, 'triangle', 659, 0.13), 90);
-        setTimeout(() => sound(784, 0.24, 'triangle', 1046, 0.14), 180);
+        sfxVictory();
+        trackEvent(`/clear/level-${currentLevel + 1}`, `Cleared Level ${currentLevel + 1}: ${lvl.name}`);
         return;
       } else {
         const reason = levelTime <= 0 ? 'Time ran out!' : `Only ${savedCount}/${lvl.need} reached the exit.`;
@@ -2354,10 +2916,34 @@ function draw(dt) {
     texHazard.offset.y = Math.sin(_animTime * 1.4) * 0.06;
   }
 
-  // Animate Sky Hatch flaps closing smoothly after a drop
+  // Tick optional retro chiptune soundtrack
+  tickBgm(dt);
+
+  // Animate Sky Hatch(es) flaps closing smoothly after a drop
   hatchOpenAmt = THREE.MathUtils.damp(hatchOpenAmt, 0, 4.5, dt);
   hatchLeftFlap.rotation.z = -hatchOpenAmt * 1.15;
   hatchRightFlap.rotation.z = hatchOpenAmt * 1.15;
+  if (hatch2Group && hatch2Group.visible) {
+    hatch2OpenAmt = THREE.MathUtils.damp(hatch2OpenAmt, 0, 4.5, dt);
+    hatch2LeftFlap.rotation.z = -hatch2OpenAmt * 1.15;
+    hatch2RightFlap.rotation.z = hatch2OpenAmt * 1.15;
+  }
+
+  // Animate Spring Pad recoils & Arcane Portal swirls
+  for (const sp of activeSprings) {
+    sp.bounce = THREE.MathUtils.damp(sp.bounce, 0, 9.5, dt);
+    const stretch = 1 + sp.bounce * 1.15;
+    sp.coil.scale.y = stretch;
+    sp.coil.position.y = 0.12 + 0.13 * stretch;
+    sp.cap.position.y = 0.14 + 0.26 * stretch;
+  }
+  for (const p of activePortals) {
+    p.gIn.rotation.z = _animTime * 2.8;
+    p.gOut.rotation.z = -_animTime * 2.8;
+    const sc = 1 + Math.sin(_animTime * 5) * 0.07;
+    p.gIn.scale.setScalar(sc);
+    p.gOut.scale.setScalar(sc);
+  }
 
   // Animate Exit Portal glow & flickering lantern flames
   if (exitPortalMesh) {
@@ -2370,14 +2956,16 @@ function draw(dt) {
     exitFlameR.rotation.y -= dt * 3;
   }
 
-  // Drift ambient cavern spores gently
+  // Drift biome-specific ambient particles (snow falling in Glacier, embers/bubbles rising, spores drifting)
   if (ambientDust && state !== 'paused') {
     const pos = ambientDust.geometry.attributes.position;
     for (let i = 0; i < pos.count; i++) {
-      let y = pos.getY(i) + dt * (0.18 + (i % 5) * 0.04);
+      const mul = 0.75 + (i % 5) * 0.14;
+      let y = pos.getY(i) + dt * currentDustVy * mul;
       if (y > WORLD_H) y = 0.5;
+      if (y < 0.4) y = WORLD_H - 0.3;
       pos.setY(i, y);
-      pos.setX(i, pos.getX(i) + Math.sin(_animTime + i) * dt * 0.08);
+      pos.setX(i, pos.getX(i) + Math.sin(_animTime * 1.3 + i) * dt * (currentDustVy < 0 ? 0.28 : 0.10));
     }
     pos.needsUpdate = true;
   }
@@ -2417,6 +3005,10 @@ function draw(dt) {
       u.body.position.y = 0.42 + Math.abs(Math.sin(ph)) * 0.05;
       u.head.position.y = 0.80 + Math.abs(Math.sin(ph)) * 0.05;
       u.hairGroup.position.y = 0.94 + Math.abs(Math.sin(ph)) * 0.05;
+    } else if (lem.action === 'spring') {
+      lem.mesh.rotation.z = -lem.dir * 0.28;
+      u.armL.rotation.z = 2.6; u.armR.rotation.z = 2.6;
+      u.legL.rotation.z = -0.35; u.legR.rotation.z = 0.35;
     } else if (lem.action === 'fall') {
       if (lem.umbrellaOpen) {
         lem.mesh.rotation.z = Math.sin(_animTime * 4.5 + lem.id) * 0.16;
