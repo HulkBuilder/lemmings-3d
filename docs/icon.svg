@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="56" fill="#233357"/>
+  <!-- Scalloped Floater umbrella canopy -->
+  <path d="M44 96 C50 38, 206 38, 212 96 Q184 82 156 96 Q128 82 100 96 Q72 82 44 96 Z" fill="#f5e6cc"/>
+  <rect x="123" y="88" width="10" height="44" rx="5" fill="#f5e6cc"/>
+  <!-- Iconic vibrant green Lemming hair crown -->
+  <path d="M78 156 C78 122, 102 110, 128 112 C154 110, 178 122, 178 156 C168 144, 152 140, 128 142 C104 140, 88 144, 78 156 Z" fill="#82e056"/>
+  <path d="M90 132 L100 106 L118 122 L128 100 L138 122 L156 106 L166 132 Z" fill="#82e056"/>
+  <!-- Lemming head & tunic -->
+  <circle cx="128" cy="158" r="24" fill="#f5e6cc"/>
+  <path d="M98 184 C98 172, 158 172, 158 184 L168 220 C168 228, 88 228, 88 220 Z" fill="#82e056"/>
+  <!-- Eyes -->
+  <circle cx="120" cy="156" r="4" fill="#233357"/>
+  <circle cx="136" cy="156" r="4" fill="#233357"/>
+</svg>

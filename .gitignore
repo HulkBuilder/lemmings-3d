@@ -1,0 +1,17 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary / local testing artifacts
+scratch.html
+.playwright-cli/
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~
