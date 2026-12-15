@@ -45,39 +45,146 @@
   .rr-lbl { font-size: 9px; letter-spacing: 0.4px; text-transform: uppercase; opacity: 0.72; }
   #callouts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 7; }
   .callout { position: absolute; transform: translate(-50%, -50%); font-size: 13px; font-weight: 800; letter-spacing: 0.8px; text-shadow: 0 2px 6px color-mix(in srgb, var(--background) 92%, transparent); white-space: nowrap; }
-  .tier-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 5px 0; flex-wrap: wrap; }
-  .tier-tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 3px 7px; border-radius: 5px; min-width: 54px; text-align: center; }
-  .tier-tag.fun { color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 45%, transparent); }
-  .tier-tag.tricky { color: var(--yellow); border: 1px solid color-mix(in srgb, var(--yellow) 45%, transparent); }
-  .tier-tag.taxing { color: var(--orange); border: 1px solid color-mix(in srgb, var(--orange) 45%, transparent); }
-  .tier-tag.mayhem { color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 55%, transparent); }
   .tier-tabs { display: flex; justify-content: center; gap: 8px; margin: 10px 0 8px; flex-wrap: wrap; }
   .tier-tab { padding: 5px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent); background: color-mix(in srgb, var(--foreground) 5%, var(--background)); color: var(--foreground); font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: 1px; cursor: pointer; transition: transform 0.08s, border-color 0.12s; }
   .tier-tab.fun.active { border-color: var(--green); color: var(--green); background: color-mix(in srgb, var(--green) 16%, var(--background)); }
   .tier-tab.tricky.active { border-color: var(--yellow); color: var(--yellow); background: color-mix(in srgb, var(--yellow) 16%, var(--background)); }
   .tier-tab.taxing.active { border-color: var(--orange); color: var(--orange); background: color-mix(in srgb, var(--orange) 16%, var(--background)); }
   .tier-tab.mayhem.active { border-color: var(--red); color: var(--red); background: color-mix(in srgb, var(--red) 20%, var(--background)); }
-  .lvl-grid { display: flex; justify-content: center; gap: 6px; margin: 6px 0 10px; flex-wrap: wrap; min-height: 66px; align-content: flex-start; }
-  #banner { position: fixed; inset: 0; display: none; place-items: center; text-align: center; pointer-events: none; z-index: 8; background: color-mix(in srgb, var(--background) 38%, transparent); }
-  #banner.show { display: grid; }
-  #banner > div { padding: 24px 38px; border-radius: 14px; background: color-mix(in srgb, var(--background) 92%, transparent); border: 1px solid color-mix(in srgb, var(--green) 45%, transparent); pointer-events: auto; }
-  #banner h2 { margin: 0 0 10px; font-size: 38px; letter-spacing: 3px; color: var(--green); }
-  #banner p { margin: 6px 0; font-size: 16px; }
-  .btn-primary { margin-top: 12px; padding: 9px 20px; border-radius: 8px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 24%, var(--background)); color: var(--foreground); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 36%, var(--background)); }
-  .lvl-picks { display: flex; justify-content: center; gap: 6px; margin: 14px 0 8px; flex-wrap: wrap; }
-  .lvl-pick { padding: 5px 10px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); background: color-mix(in srgb, var(--foreground) 6%, var(--background)); color: var(--foreground); font-family: inherit; font-size: 13px; cursor: pointer; }
-  .lvl-pick.selected { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, var(--background)); font-weight: 700; }
+  .lvl-pick { border-radius: 7px; border: 1px solid; font-family: inherit; font-size: 13px; cursor: pointer; }
+  .lvl-pick.selected { font-weight: 700; }
   .lvl-pick.cleared::after { content: " ✓"; color: var(--green); }
-  .screen { position: fixed; inset: 0; display: none; place-items: center; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--background) 45%, transparent); z-index: 10; }
-  .screen.show { display: grid; }
-  .screen > div { padding: 24px 36px; border-radius: 14px; background: color-mix(in srgb, var(--background) 90%, transparent); border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent); max-width: 760px; }
-  .screen button, .screen [data-click] { pointer-events: auto; }
-  .screen h1 { margin: 0 0 14px; font-size: 58px; letter-spacing: 5px; color: var(--green); }
-  .screen p { margin: 8px 0; font-size: 17px; }
+  .screen, #banner { position: fixed; inset: 0; display: none; place-items: center; text-align: center; z-index: 10; }
+  .screen.show, #banner.show { display: grid; }
+  .screen p, #banner p { margin: 8px 0; }
+  #btn-next { margin-top: 12px; }
   .key { color: var(--accent); font-weight: 700; }
   .dim { color: color-mix(in srgb, var(--foreground) 58%, var(--background)); }
   #help table { margin: 12px auto; border-spacing: 20px 6px; font-size: 16px; text-align: left; }
+
+  :root {
+    --ink: color-mix(in srgb, var(--background), black 55%);
+    --paper: color-mix(in srgb, var(--foreground), white 88%);
+    --lime: color-mix(in srgb, var(--green), white 17%);
+    --gold: color-mix(in srgb, var(--yellow), white 24%);
+    --edge: color-mix(in srgb, var(--accent) 44%, transparent);
+    --glass: color-mix(in srgb, var(--ink) 86%, transparent);
+    --display: "Arial Black", "Noto Sans", system-ui, sans-serif;
+  }
+  [hidden], #dock.hidden { display: none !important; }
+  .screen, #banner { pointer-events: auto; overflow: auto; color: var(--paper); background: color-mix(in srgb, var(--ink) 62%, transparent); }
+  .screen > div, #banner > div, dialog {
+    box-sizing: border-box; max-width: min(94vw, 760px); padding: clamp(16px, 4vmin, 40px);
+    border: 1px solid var(--edge); border-radius: 24px; color: var(--paper); text-align: center;
+    background: linear-gradient(155deg, color-mix(in srgb, var(--ink), var(--accent) 18%), var(--ink) 85%);
+    box-shadow: inset 0 2px 0 #fff2, 0 10px 0 var(--ink), 0 30px 60px #0006;
+    animation: appear .32s cubic-bezier(.2,.8,.3,1.2);
+  }
+  @keyframes appear { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+  .screen h1, #banner h2, dialog h2 { margin: 0 0 14px; font: 1000 clamp(24px, 5vmin, 48px)/1.1 var(--display); letter-spacing: -.04em; color: var(--lime); }
+  .screen p, #banner p, #help table, dialog p { font-size: clamp(12px, 2vmin, 17px); line-height: 1.5; }
+  .screen .key, #rank, #over-best { color: var(--gold); }
+  #rank { font-weight: bold; }
+  #banner.show #rank { animation: appear .45s .18s both; }
+  #banner > div { position: relative; }
+  .confetti { position: fixed; width: .6vmin; height: 1.4vmin; pointer-events: none; z-index: 9; }
+  #over.lost h1 { color: color-mix(in srgb, var(--red), white 25%); }
+  .screen .dim, .leave { color: color-mix(in srgb, var(--paper), var(--accent) 40%); }
+  .menu-btn, .btn-primary, .arrow {
+    display: inline-flex; justify-content: center; align-items: center; gap: .6em; padding: .78em 1.15em;
+    font: 850 clamp(12px, 1.8vmin, 18px)/1.25 var(--display); letter-spacing: .03em; text-transform: uppercase;
+    border: 1px solid var(--edge); border-radius: 13px; background: color-mix(in srgb, var(--ink), var(--accent) 20%);
+    color: var(--paper); box-shadow: inset 0 2px #fff2, 0 4px var(--ink); cursor: pointer;
+    transition: transform .15s, filter .15s;
+  }
+  .btn-primary, .btn-primary:hover {
+    color: var(--ink); background: linear-gradient(var(--lime), var(--green)); border-color: var(--lime);
+    box-shadow: inset 0 2px #fffa, 0 5px color-mix(in srgb, var(--green), black 50%), 0 10px 24px #0004;
+  }
+  button:hover { transform: translateY(-2px); filter: brightness(1.15); }
+  button:active { transform: translateY(2px); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .menu-btn svg, .btn-primary svg { width: 1.28em; height: 1.28em; fill: currentColor; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: center; margin-top: 16px; }
+  #title { background: linear-gradient(90deg, var(--glass), transparent 64%), linear-gradient(0deg, var(--glass), transparent 42%); grid-template-columns: 44% 56%; }
+  #title > div { background: none; border: 0; box-shadow: none; padding: 0; }
+  #title.show::before, #title.show::after {
+    content: ""; position: absolute; width: 11vw; height: 2px; top: 5%; left: 62%;
+    background: linear-gradient(90deg, transparent, var(--paper)); opacity: 0; pointer-events: none;
+    animation: comet 8s 1s infinite;
+  }
+  #title.show::after { top: 2%; left: 32%; animation-delay: 4.5s; animation-duration: 11s; }
+  @keyframes comet {
+    0% { transform: rotate(153deg) translateX(0); }
+    4% { opacity: .95; }
+    14%, 100% { opacity: 0; transform: rotate(153deg) translateX(24vw); }
+  }
+  #cabinet { width: min(36vw, 65vh, 610px); }
+  #logo { display: block; width: 110%; margin: 0 -5% 7%; overflow: visible; filter: drop-shadow(0 8px 0 var(--ink)) drop-shadow(0 12px 18px #0006); transform: rotate(-5deg); }
+  #logo .badge { transform-origin: 402px 112px; animation: bob 3s infinite ease-in-out; }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(4deg); } }
+  .eyebrow { font-size: clamp(11px, 1.6vmin, 16px); color: var(--gold); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  #player-box { display: flex; align-items: center; gap: 1em; padding: .8em 1.2em; background: var(--glass); border-radius: 13px; border: 1px solid var(--edge); cursor: text; }
+  #player { font: 800 clamp(14px, 2.3vmin, 22px) monospace; text-transform: uppercase; min-width: 0; width: 100%; color: var(--paper); border: none; background: none; text-align: right; letter-spacing: .08em; user-select: text; }
+  #player:focus { outline: none; }
+  #player-box:focus-within { border-color: var(--gold); }
+  #player-box svg { width: 20px; flex: none; fill: var(--paper); }
+  #btn-play { width: 100%; font-size: clamp(17px, 3.1vmin, 30px); margin: 3.5% auto 4.5%; }
+  #btn-play kbd { font: bold .55em monospace; padding: .25em .45em; border: 1px solid; border-bottom-width: 3px; border-radius: 5px; }
+  .pair { display: flex; gap: 3%; }
+  .pair > button { flex: 1; padding-inline: 4px; font-size: clamp(11px, min(1.3vw, 2.1vh), 19px); white-space: nowrap; }
+  .link { background: none; border: none; color: var(--paper); font: bold clamp(12px,1.8vmin,18px) monospace; padding: .9em .6em; cursor: pointer; text-decoration: underline; text-underline-offset: .3em; }
+  #preview { width: 94%; align-self: end; margin-bottom: 6vh; text-shadow: 0 3px 6px var(--ink), 0 1px 12px var(--ink); }
+  .selector { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
+  .arrow { padding: .25em .55em; font: bold clamp(18px,3vmin,32px) monospace; background: var(--glass); }
+  #stage-name { display: block; font: 950 clamp(16px, min(2.4vw, 4.1vh), 42px)/1.1 var(--display); margin: .28em auto; letter-spacing: -.03em; }
+  #mission { font-size: clamp(11px, 1.9vmin, 20px); font-weight: bold; }
+  dialog { width: 670px; max-height: 90vh; }
+  dialog::backdrop { background: #0007; backdrop-filter: blur(7px); }
+  #levels .lvl-grid { display: grid; grid-template-columns: 1fr 1fr; margin: 20px auto; gap: 9px; }
+  .lvl-pick, .tier-tab { background: #fff1; border-color: var(--edge); color: var(--paper); padding: .8em; }
+  .lvl-pick { text-align: left; }
+  .lvl-pick.selected { background: var(--lime); color: var(--ink); }
+  .lvl-pick.selected.cleared::after { color: inherit; }
+  .tier-tab.active { box-shadow: inset 0 0 0 1px currentColor; }
+  #scores h2 { color: var(--gold); }
+  #scores table { width: 100%; margin: 15px auto; border-spacing: 0 3px; font-size: clamp(12px, 2vmin, 18px); }
+  #scores td, #scores th { padding: .35em; }
+  #scores th { color: var(--lime); font-size: .8em; letter-spacing: .08em; }
+  #scores td { background: #fff1; }
+  #scores tr:first-child td { color: var(--gold); font-weight: bold; }
+  #scores tr.mine td { background: color-mix(in srgb, var(--green) 22%, transparent); }
+  #scores td:last-child { text-align: right; padding-right: 1em; }
+  .hud-pill, #target-bar, #skill-row { box-shadow: 0 5px 18px #0004; border-color: var(--edge); }
+  #hud { font-size: clamp(11px, 1.25vw, 16px); gap: 6px; }
+  .hud-pill { gap: 1vw; }
+  #hud-level, #skill-row .skill-btn.active .s-cnt { color: var(--green); }
+  #skill-row .skill-btn.active:not(.util-btn) { box-shadow: 0 0 16px color-mix(in srgb, var(--green) 35%, transparent); border-color: var(--green); background: color-mix(in srgb, var(--green) 23%, var(--background)); transform: translateY(-5px); }
+  #hud-saved-wrap { position: relative; }
+  #hud-saved-wrap::after { content: ''; position: absolute; top: 100%; left: 0; height: 3px; width: var(--progress); background: var(--green); transition: width .3s; }
+  #btn-pause { pointer-events: auto; padding: 0 6px; background: none; color: inherit; font: 900 16px monospace; border: 0; cursor: pointer; }
+  @media (max-width: 920px), (max-height: 630px) {
+    #skill-row { zoom: min(.86, calc(98vw / 880px)); }
+    #dock { bottom: 6px; gap: 4px; }
+    #target-bar { font-size: 11px; }
+    .hud-pill { padding: 5px 7px; }
+    #hud { inset: 6px 6px auto; }
+    .hud-stat b { font-size: 13px; }
+  }
+  @media (max-aspect-ratio: 6/5) {
+    #title { background: linear-gradient(0deg, var(--ink), transparent 95%); grid-template-columns: 100%; grid-template-rows: 44% 56%; }
+    #preview { grid-row: 1; margin: 0; }
+    #cabinet { width: min(84vw, 44vh); }
+    #logo { width: 85%; margin: 0 auto 3%; }
+    #btn-play { padding: .5em; }
+    .pair > button { font-size: 12px; }
+    #hud, .hud-pill { flex-wrap: wrap; }
+    #hud-level { width: 100%; }
+    #skill-row { flex-wrap: wrap; justify-content: center; zoom: .82; }
+    #target-bar { text-align: center; }
+    #levels .lvl-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 <!-- three.js 0.180 and its bloom passes, as one global THREE. Game Vibes keeps
      three.min.js beside the games, since a page opened from a file can load a
@@ -89,14 +196,16 @@
 <body>
 <div id="hud">
   <div class="hud-pill">
-    <span id="hud-level" class="hud-level">LVL 1/5 · JUST DIG!</span>
+    <span id="hud-level" class="hud-level"></span>
     <span class="hud-stat"><span class="dim">OUT</span> <b id="hud-out">0</b></span>
     <span id="hud-saved-wrap" class="hud-stat"><span class="dim">SAVED</span> <b id="hud-saved">0/6</b></span>
     <span id="hud-time-wrap" class="hud-stat"><span class="dim">TIME</span> <b id="hud-time">2:00</b></span>
   </div>
   <div class="hud-pill">
     <span class="hud-stat"><span class="dim">SCORE</span> <b id="score">0</b></span>
-    <span class="hud-stat dim">BEST <b id="best">—</b></span>
+    <span class="hud-stat dim" title="Best campaign score">BEST <b id="best">—</b></span>
+    <button class="lvl-pick" id="btn-cam" title="Follow the selected character (C)" aria-pressed="false">C · Zoom</button>
+    <button id="btn-pause" title="Pause (Esc)" aria-label="Pause">II</button>
   </div>
 </div>
 
@@ -181,21 +290,81 @@
 <div id="banner"><div>
   <h2 id="banner-title">LEVEL CLEAR!</h2>
   <p id="banner-detail"></p>
-  <p class="dim">Press <span class="key">Space</span> or click to continue</p>
+  <p id="rank"></p>
   <button class="btn-primary" id="btn-next">NEXT LEVEL</button>
+  <button class="menu-btn" data-scores>Top scores</button>
 </div></div>
 
-<div id="title" class="screen show"><div>
-  <h1>LEMMINGS 3D</h1>
-  <p>Guide the marching tribe across 20 classic 3D diorama levels — Fun, Tricky, Taxing &amp; Mayhem.</p>
+<div id="title" class="screen show">
+  <div id="cabinet">
+    <svg id="logo" role="img" aria-label="Lemmings 3D" viewBox="0 0 500 160">
+      <defs>
+        <linearGradient id="letters" x2="0" y2="1">
+          <stop stop-color="white"/><stop offset=".5" stop-color="var(--lime)"/><stop offset="1" stop-color="var(--green)"/>
+        </linearGradient>
+        <path id="word" fill-rule="evenodd" d="M6 8H27V76H49V97H6Z M55 12H101V31H75V44H96V62H75V78H101V97H55Z
+          M108 8H132L145 48L158 8H182V97H162V51L151 83H139L128 51V97H108Z
+          M190 12H214L227 52L240 12H264V97H244V55L233 87H221L210 55V97H190Z
+          M272 8H294V97H272Z M302 12H323L342 56V12H361V97H341L321 52V97H302Z
+          M381 8H416L427 19V36H406V28H389V77H406V63H397V46H427V86L416 97H381L369 85V20Z
+          M447 12H480L491 23V39H471V31H455V44H480L491 55V86L480 97H446L435 86V70H455V78H471V63H446L435 52V24Z"/>
+      </defs>
+      <g transform="translate(10 4) skewX(-5)" stroke-linejoin="round">
+        <use href="#word" stroke="var(--ink)" stroke-width="12" transform="translate(0 6)"/>
+        <use href="#word" stroke="var(--ink)" stroke-width="10"/>
+        <use href="#word" fill="url(#letters)" stroke="white" stroke-opacity=".55" stroke-width="2"/>
+      </g>
+      <g class="badge"><g transform="translate(371 83) rotate(10)">
+        <rect width="108" height="60" rx="12" fill="var(--gold)" stroke="var(--ink)" stroke-width="7"/>
+        <path fill="var(--ink)" fill-rule="evenodd" d="M14 10H46L51 15V26L46 30L51 34V45L46 50H14V40H38V35H21V25H38V20H14Z M58 10H86L94 18V42L86 50H58Z M70 20V40H81V20Z"/>
+      </g></g>
+    </svg>
+    <label id="player-box" class="eyebrow">Player
+      <input id="player" maxlength="12" spellcheck="false" autocomplete="off" aria-label="Player name">
+      <svg viewBox="0 0 24 24"><path d="M3 17L15 5L19 9L7 21H3ZM17 3L19 1L23 5L21 7Z"/></svg>
+    </label>
+    <button class="btn-primary" id="btn-play"><svg viewBox="0 0 24 24"><path d="M6 3V21L21 12Z"/></svg>Play<kbd>SPACE</kbd></button>
+    <div class="pair">
+      <button class="menu-btn" id="btn-levels"><svg viewBox="0 0 24 24"><path d="M2 2H11V11H2ZM13 2H22V11H13ZM2 13H11V22H2ZM13 13H22V22H13Z"/></svg>Levels</button>
+      <button class="menu-btn" data-scores><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2H18V4H23V7Q23 13 17 13L14 16V19H18V22H6V19H10V16L7 13Q1 13 1 7V4H6ZM6 6H3Q3 11 6 11ZM18 6V11Q21 11 21 6Z"/></svg>Top scores</button>
+    </div>
+    <button class="link" id="btn-help">How to play</button>
+    <button class="link" id="btn-fresh" hidden>New campaign</button>
+  </div>
+  <div id="preview" class="selector">
+    <button class="arrow" data-step="-1" aria-label="Previous level">←</button>
+    <div aria-live="polite"><span class="eyebrow" id="stage-number"></span><strong id="stage-name"></strong><span id="mission"></span></div>
+    <button class="arrow" data-step="1" aria-label="Next level">→</button>
+  </div>
+</div>
+
+<dialog id="levels" aria-label="Choose level">
+  <h2>SELECT LEVEL</h2>
   <div id="title-levels"></div>
-  <p><span class="key">1–8</span> classic skills · <span class="key">Click</span> or <span class="key">← → + Space</span> assign · <span class="key">Space</span> to start</p>
-  <p class="dim"><button class="lvl-pick" id="btn-fresh" style="display:none;margin-right:8px">New Campaign</button>? for all controls</p>
-</div></div>
+  <button class="menu-btn" data-close>Back</button>
+</dialog>
+<dialog id="scores" aria-label="Top scores">
+  <h2>TOP SCORES</h2>
+  <div class="selector">
+    <button class="arrow" data-step="-1" aria-label="Previous scoreboard">←</button>
+    <strong id="board-name"></strong>
+    <button class="arrow" data-step="1" aria-label="Next scoreboard">→</button>
+  </div>
+  <table><thead><tr><th>#</th><th>PLAYER</th><th>SAVED</th><th>POINTS</th></tr></thead><tbody id="board"></tbody></table>
+  <p id="empty">No records yet. Clear this level to claim the first spot!</p>
+  <p>Local top 10 · 100 per rescue + 5 per second left</p>
+  <button class="menu-btn" data-close>Back</button>
+</dialog>
+<dialog id="fresh" aria-label="New campaign">
+  <h2>NEW CAMPAIGN?</h2>
+  <p>Reset campaign progress and points? Your top scores stay.</p>
+  <div class="actions"><button class="menu-btn" data-close>Cancel</button><button id="confirm-fresh" class="btn-primary">Start fresh</button></div>
+</dialog>
 
 <div id="paused" class="screen"><div>
   <h1>PAUSED</h1>
-  <p>Press <span class="key">Esc</span> to resume</p>
+  <p id="pause-hint"></p>
+  <div class="actions"><button class="btn-primary" id="resume">Resume · Esc</button><button class="menu-btn" data-menu>Main menu</button></div>
   <p class="leave">Press <span class="key">Q</span> to go back to Game Vibes</p>
 </div></div>
 
@@ -203,8 +372,11 @@
   <h1 id="over-title">TRIBE LOST</h1>
   <p id="over-detail"></p>
   <p id="over-best" class="key"></p>
-  <p>Press <span class="key">Space</span> to try again</p>
-  <button class="lvl-pick" id="btn-over-fresh" style="margin-top:8px">Restart from Level 1</button>
+  <div class="actions">
+    <button class="btn-primary" id="replay">Retry · Space</button>
+    <button class="menu-btn" data-scores>Top scores</button>
+    <button class="menu-btn" data-menu>Main menu</button>
+  </div>
 </div></div>
 
 <div id="help" class="screen"><div>
@@ -213,13 +385,14 @@
     <tr><td class="key">1 – 8</td><td>Climb, Float, Bomb, Block, Build, Bash, Mine, Dig</td></tr>
     <tr><td class="key">Left Click</td><td>Assign selected skill to hovered lemming</td></tr>
     <tr><td class="key">← → ↑ ↓ / WASD</td><td>Aim reticle / cycle between lemmings</td></tr>
+    <tr><td class="key">C</td><td>Follow the selected character up close / show the whole stage</td></tr>
     <tr><td class="key">Space / Enter</td><td>Assign skill to targeted lemming (or start / continue)</td></tr>
     <tr><td class="key">[ / ]</td><td>Decrease / Increase hatch Release Rate</td></tr>
     <tr><td class="key">F · R · X · B</td><td>2× Speed · Restart · Nuke (twice) · Music on/off</td></tr>
     <tr><td class="key">Esc / P</td><td>Pause, resume, back to all games</td></tr>
     <tr><td class="key">M · ?</td><td>Mute all audio · This help</td></tr>
   </table>
-  <p class="dim">Press any key to close</p>
+  <button class="menu-btn" id="close-help">Back</button>
 </div></div>
 
 <script type="module">
@@ -236,7 +409,6 @@ const PALETTE = themed({
   background: '#1a1b26', foreground: '#a9b1d6', accent: '#7aa2f7', muted: '#414868',
   red: '#f7768e', green: '#9ece6a', yellow: '#e0af68', blue: '#7aa2f7', magenta: '#ad8ee6', cyan: '#449dab', orange: '#eb927b',
 });
-const BEST_IS = 'higher';                 // 'lower' for times and move counts: then only a won round can set it
 const formatScore = value => Math.floor(value).toLocaleString();
 const KEY_REPEAT = true;                  // true: a held move key repeats, for cursors on boards and cards
 
@@ -265,6 +437,10 @@ function themed(fallback) {
 }
 
 for (const [key, value] of Object.entries(PALETTE)) document.documentElement.style.setProperty(`--${key}`, value);
+if (PALETTE.mode === 'light') {
+  document.documentElement.style.setProperty('--ink', 'color-mix(in srgb, var(--foreground), black 62%)');
+  document.documentElement.style.setProperty('--lime', 'color-mix(in srgb, var(--green), white 46%)');
+}
 
 // Saved data. Storage can fail or hold junk; the game must still run.
 const saved = {
@@ -366,13 +542,16 @@ const ACTIONS = {
   s1: ['Digit1'], s2: ['Digit2'], s3: ['Digit3'], s4: ['Digit4'],
   s5: ['Digit5'], s6: ['Digit6'], s7: ['Digit7'], s8: ['Digit8'],
   rrDown: ['BracketLeft', 'Minus'], rrUp: ['BracketRight', 'Equal'],
-  fast: ['KeyF'], retry: ['KeyR'], nuke: ['KeyX'], bgm: ['KeyB'],
+  fast: ['KeyF'], retry: ['KeyR'], nuke: ['KeyX'], bgm: ['KeyB'], closeup: ['KeyC'],
 };
 const _held = new Set(), _pressed = new Set(), _stepPressed = new Set();
 let _inStep = false;
 const isHeld = action => ACTIONS[action].some(code => _held.has(code));
 const wasPressed = action => ACTIONS[action].some(code => (_inStep ? _stepPressed : _pressed).has(code));
 addEventListener('keydown', event => {
+  // Let native fields, modal dialogs and keyboard-focused buttons own their input.
+  if (event.target.closest?.('input, dialog') || event.isComposing) return;
+  if (event.target.closest?.('button') && ['Space', 'Enter'].includes(event.code)) return;
   if (Object.values(ACTIONS).flat().includes(event.code)) event.preventDefault();
   const moving = ['left', 'right', 'up', 'down'].some(action => ACTIONS[action].includes(event.code));
   if (!event.repeat || (KEY_REPEAT && moving)) { _pressed.add(event.code); _stepPressed.add(event.code); }
@@ -400,7 +579,7 @@ function pickPlane(y = 0) {
 }
 
 // Sound, synthesized so the game stays one file. Browsers allow it only after a key press or click.
-let _audio = null, _muted = saved.get('muted', false);
+let _audio = null, _muted = !FIXED_SEED && saved.get('muted', false);
 function _unlockSound() {
   try { _audio ??= new AudioContext(); _audio.resume(); } catch {}
 }
@@ -433,7 +612,7 @@ function noise(seconds = 0.15, volume = 0.2, tone = 2000) {
 }
 
 const $ = id => document.getElementById(id);
-let state = 'title', score = 0, best = saved.get('best', null), shake = 0;
+let state = 'title', score = 0, best = FIXED_SEED ? null : saved.get('best', null), shake = 0;
 let _helpFrom = 'title';
 
 // =============================================================================
@@ -462,7 +641,7 @@ function col(hex) { return new THREE.Color(hex); }
 function mixCol(hexA, hexB, t) { return new THREE.Color(hexA).lerp(new THREE.Color(hexB), t); }
 function cssCol(c) { return '#' + c.getHexString(); }
 
-// 8 PALETTE-derived diorama biome themes (work seamlessly in dark and light themes)
+// PALETTE-derived diorama biome themes (work seamlessly in dark and light themes)
 const BIOMES = {
   cavern:  { wall: () => mixCol(PALETTE.background, PALETTE.muted, _light ? 0.12 : 0.18),   pillar: () => mixCol(PALETTE.background, PALETTE.muted, _light ? 0.22 : 0.32),      crystalA: () => col(PALETTE.cyan),    crystalB: () => col(PALETTE.magenta), rim: () => col(PALETTE.cyan),    dirtTint: () => col('#ffffff'),                                 grassTint: () => col('#ffffff'),                                 dustCol: () => _light ? col(PALETTE.muted) : col(PALETTE.accent), dustVy: 0.22, flame: () => col(PALETTE.orange) },
   marble:  { wall: () => mixCol(PALETTE.background, PALETTE.cyan, _light ? 0.10 : 0.16),    pillar: () => mixCol(PALETTE.background, PALETTE.foreground, _light ? 0.18 : 0.28), crystalA: () => col(PALETTE.yellow),  crystalB: () => col(PALETTE.cyan),    rim: () => col(PALETTE.yellow),  dirtTint: () => mixCol('#ffffff', PALETTE.yellow, 0.24),        grassTint: () => mixCol('#ffffff', PALETTE.yellow, 0.12),        dustCol: () => col(PALETTE.yellow),                               dustVy: 0.20, flame: () => col(PALETTE.yellow) },
@@ -479,7 +658,7 @@ const BIOMES = {
 const LEVELS = [
   {
     tier: 'FUN', biome: 'cavern', name: 'JUST DIG!',
-    hint: 'Select DIG (8) and carve straight down through the grassy mesa to the exit.',
+    hint: 'Walk a few steps away from the hatch, then use DIG (8) to reach the exit.',
     total: 10, need: 6, time: 120, minRR: 45, defaultSkill: 'dig',
     hatch: [24, 24], exit: [34, 8],
     skills: { climb: 2, float: 2, bomb: 2, block: 2, build: 2, bash: 2, mine: 2, dig: 10 },
@@ -991,14 +1170,13 @@ const LEVELS = [
 
 // Campaign & level runtime state
 let currentLevel = 0;
-let selectedTitleTier = 'FUN';
 let campaignScore = 0;
 let clearedLevels = [];
 let levelGrid = new Uint8Array(GRID_W * GRID_H);
 let skillsLeft = {};
 let selectedSkill = 'dig';
 let fastForward = false;
-let bgmEnabled = saved.get('bgm', false);
+let bgmEnabled = !FIXED_SEED && saved.get('bgm', false);
 let bgmStep = 0;
 let bgmTimer = 0;
 let releaseRate = 50;
@@ -1011,7 +1189,6 @@ let spawnedCount = 0;
 let savedCount = 0;
 let lostCount = 0;
 let levelBannerActive = false;
-let levelWonStats = null;
 let lemmings = [];
 let targetedLemming = null;
 let pointerActive = false;
@@ -1032,7 +1209,15 @@ const lemmingsGroup = new THREE.Group();
 const gadgetsGroup = new THREE.Group();
 let instDirt, instGrass, instBrick, instSteel, instPlank, instHazard, instOneWayR, instOneWayL;
 let matDirt, matGrass, matGrassSide, matGrassTop, matBrick, matSteel, matPlank, matHazard, matOneWayR, matOneWayL;
-let backWallMat, pillarMat, crystalMatA, crystalMatB, sconceFlameMat, dustMat;
+let crystalMatA, crystalMatB, dustMat, plinthMat, grassBlades, blooms;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const previewCamera = camera.clone();
+const sky = new THREE.CanvasTexture(document.createElement('canvas'));
+sky.colorSpace = THREE.SRGBColorSpace;
+sky.generateMipmaps = false;
+sky.minFilter = THREE.LinearFilter;
+let skyKey = '';
+let exitHalo, exitPulse, hatchHalo, rescueFlash = 0;
 let texHazard;
 let hatchGroup, hatchLeftFlap, hatchRightFlap, hatchOpenAmt = 0;
 let hatch2Group, hatch2LeftFlap, hatch2RightFlap, hatch2OpenAmt = 0;
@@ -1101,6 +1286,9 @@ let particlePoints, particleGeo, particlePosAttr, particleColAttr;
 // Shared geometries & materials for lemmings (zero allocations in update/reset!)
 let geoLemBody, geoLemHead, geoLemHair, geoLemLimb, geoLemEye, geoUmbrellaCap, geoUmbrellaPole, geoBlockRing, geoTool, geoBadge;
 let matLemRobe, matLemSkin, matLemHair, matLemEye, matUmbrella, matBlockRing, matTool, matClimberBadge, matFloaterPack;
+let matTrim, matBoot, matBlush, matGlint, geoCollar, geoCuff, geoSmile;
+let showcase, closeup = false, zoomAmount = 0;
+const widePosition = new THREE.Vector3(), followPoint = new THREE.Vector3();
 const _dummy = new THREE.Object3D();
 const _tmpVec = new THREE.Vector3();
 const _tmpPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
@@ -1244,79 +1432,133 @@ function makeTerrainTexture(kind) {
   return tex;
 }
 
-// Create a sculpted multi-part 3D Lemming mesh group
+// Each lock is swept along a spline. Three relative shapes move the mid-lengths,
+// ends, and lift independently. All characters share the same vertex buffers.
+function makeHair() {
+  const positions = [], colors = [], indices = [], bend = [], trail = [], lift = [];
+  const tangent = new THREE.Vector3(), side = new THREE.Vector3(), up = new THREE.Vector3();
+  const axis = new THREE.Vector3(0, 0, 1);
+  const rings = 12, sides = 10;
+  function lock(path, width, flex, shade) {
+    const curve = new THREE.CatmullRomCurve3(path.map(p => new THREE.Vector3(...p)));
+    const start = positions.length / 3;
+    for (let i = 0; i <= rings; i++) {
+      const t = i / rings;
+      const p = curve.getPoint(t);
+      curve.getTangent(t, tangent);
+      side.crossVectors(tangent, axis).normalize();
+      up.crossVectors(tangent, side);
+      const r = width * (.015 + Math.sin(Math.PI * (.21 + .79*t)) ** .72);
+      for (let j = 0; j < sides; j++) {
+        const a = j * Math.PI * 2 / sides;
+        const s = r * Math.cos(a), v = r * Math.sin(a);
+        positions.push(p.x+side.x*s+up.x*v, p.y+side.y*s+up.y*v, p.z+side.z*s+up.z*v);
+        const pigment = shade * (.63 + .62*t) * (j%3 === 0 ? 1.18 : 1);
+        colors.push(pigment*(.85+.3*t), pigment, pigment*(1.15-.5*t));
+        const weight = flex*t*t;
+        bend.push(0, 0, weight*(1-t)*.8);
+        trail.push(-weight*t*.055, 0, weight*t*.34);
+        lift.push(-weight*.16, weight*.29, weight*p.z*.42);
+        if (i === rings) continue;
+        const b = start+i*sides+j, c = start+i*sides+(j+1)%sides;
+        indices.push(b,c,b+sides, c,c+sides,b+sides);
+      }
+    }
+  }
+  // A layered mane, shorter cheek curls and a swept fringe. Local +X is forward.
+  for (let i = -3; i <= 3; i++) {
+    const z = i/3, edge = Math.abs(z);
+    lock([[0,.17,z*.12],[-.17,.21,z*.21],[-.26+.12*edge,-.025,z*.29],
+      [-.30+.20*edge,-.28,z*.32],[-.43+.32*edge,-.48+.14*edge,z*.39]],
+      .105, 1-.24*edge, .69+edge*.36);
+  }
+  for (const sign of [-1,1]) {
+    lock([[.08,.2,sign*.13],[.1,.125,sign*.22],[.09,-.04,sign*.265],
+      [.035,-.19,sign*.32]], .068, .38, 1.16);
+  }
+  for (let i=-2; i<=2; i++) {
+    const z = i*.085;
+    lock([[.19,.115,z*.72],[.115,.25,z],[-.075,.3,z*1.12],
+      [-.29,.29+.055*Math.cos(i*2),z*1.48]], .084, .32, 1.24);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setIndex(indices);
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions,3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors,3));
+  geo.morphTargetsRelative = true;
+  geo.morphAttributes.position = [bend, trail, lift].map(a => new THREE.Float32BufferAttribute(a,3));
+  geo.computeVertexNormals();
+  return geo;
+}
+
 function createLemmingMesh() {
   const root = new THREE.Group();
-
-  // Blue tunic/robe body
-  const body = new THREE.Mesh(geoLemBody, matLemRobe);
-  body.position.y = 0.42;
-  body.castShadow = true;
-  root.add(body);
-
-  // Head
-  const head = new THREE.Mesh(geoLemHead, matLemSkin);
-  head.position.y = 0.80;
-  head.castShadow = true;
-  root.add(head);
-
-  // Expressive dark eyes (facing +X by default; group flips scale.x or rotation.y by dir)
-  const eyeL = new THREE.Mesh(geoLemEye, matLemEye);
-  eyeL.position.set(0.14, 0.82, 0.065);
-  const eyeR = new THREE.Mesh(geoLemEye, matLemEye);
-  eyeR.position.set(0.14, 0.82, -0.065);
-  root.add(eyeL, eyeR);
-
-  // Iconic vibrant green spiky Lemmings hair crown
-  const hairGroup = new THREE.Group();
-  hairGroup.position.set(-0.02, 0.94, 0);
-  const spikes = [
-    [0, 0.07, 0, 0, 0, 0.05, 1.15],
-    [-0.11, 0.04, 0.05, 0.2, 0, 0.52, 0.95],
-    [-0.11, 0.04, -0.05, -0.2, 0, 0.52, 0.95],
-    [0.09, 0.04, 0, 0, 0, -0.45, 0.88],
-  ];
-  for (const [hx, hy, hz, rx, ry, rz, sc] of spikes) {
-    const tuft = new THREE.Mesh(geoLemHair, matLemHair);
-    tuft.position.set(hx, hy, hz);
-    tuft.rotation.set(rx, ry, rz);
-    tuft.scale.setScalar(sc);
-    tuft.castShadow = true;
-    hairGroup.add(tuft);
+  const fine = [];
+  function part(parent, geometry, material, x, y, z, detail = false) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x,y,z);
+    parent.add(mesh);
+    if (detail) fine.push(mesh);
+    return mesh;
   }
-  root.add(hairGroup);
+  function ball(parent, material, x,y,z, rx,ry,rz, detail = false) {
+    const mesh = part(parent, geoLemEye, material, x,y,z, detail);
+    mesh.scale.set(rx,ry,rz);
+    return mesh;
+  }
+  const body = part(root, geoLemBody, matLemRobe, 0,.42,0);
+  body.castShadow = true;
+  part(body, geoCollar, matTrim, 0,-.17,0).rotation.x = Math.PI/2;
+  const collar = part(body, geoCollar, matTrim, 0,.19,0,true);
+  collar.scale.setScalar(.74);
+  collar.rotation.x = Math.PI/2;
+  ball(body, matTrim, .197,.06,0, .027,.033,.033, true);
 
-  // Articulated arms
-  const armL = new THREE.Group();
-  armL.position.set(0, 0.62, 0.19);
-  const armLMesh = new THREE.Mesh(geoLemLimb, matLemSkin);
-  armLMesh.position.y = -0.11;
-  armL.add(armLMesh);
+  // Keep the face, headwear and hair in one head space, including during a turn.
+  const head = new THREE.Group();
+  head.position.y = .84;
+  root.add(head);
+  part(head, geoLemHead, matLemSkin, 0,0,0).castShadow = true;
+  const hair = part(head, geoLemHair, matLemHair, 0,0,0);
+  hair.castShadow = true;
+  ball(head, matBlush, .234,-.024,0, .066,.052,.059);
+  const eyes = new THREE.Group();
+  eyes.position.y = .022;
+  head.add(eyes);
+  for (const sign of [-1,1]) {
+    ball(eyes, matLemEye, .215,0,sign*.092, .028,.055,.035);
+    ball(eyes, matGlint, .239,.021,sign*.093+.007, .009,.014,.012,true);
+    ball(head, matBlush, .169,-.049,sign*.151, .027,.023,.038,true);
+    ball(head, matLemEye, .203,.099,sign*.097, .014,.012,.05,true).rotation.x = sign*.21;
+  }
+  const smile = part(head, geoSmile, matLemEye, .208,-.083,0,true);
+  smile.rotation.y = Math.PI/2;
 
-  const armR = new THREE.Group();
-  armR.position.set(0, 0.62, -0.19);
-  const armRMesh = new THREE.Mesh(geoLemLimb, matLemSkin);
-  armRMesh.position.y = -0.11;
-  armR.add(armRMesh);
-  root.add(armL, armR);
-
-  // Articulated legs
-  const legL = new THREE.Group();
-  legL.position.set(0, 0.22, 0.09);
-  const legLMesh = new THREE.Mesh(geoLemLimb, matLemRobe);
-  legLMesh.position.y = -0.11;
-  legL.add(legLMesh);
-
-  const legR = new THREE.Group();
-  legR.position.set(0, 0.22, -0.09);
-  const legRMesh = new THREE.Mesh(geoLemLimb, matLemRobe);
-  legRMesh.position.y = -0.11;
-  legR.add(legRMesh);
-  root.add(legL, legR);
+  function arm(sign) {
+    const joint = new THREE.Group();
+    joint.position.set(0,.57,sign*.16);
+    root.add(joint);
+    part(joint, geoLemLimb, matLemRobe, 0,-.11,0);
+    part(joint, geoCuff, matTrim, 0,-.202,0,true);
+    const palm = ball(joint, matLemSkin, 0,-.263,0,.073,.083,.07);
+    ball(joint, matLemSkin, .057,-.244,0,.037,.046,.037,true);
+    joint.userData.palm = palm;
+    return joint;
+  }
+  function leg(sign) {
+    const joint = new THREE.Group();
+    joint.position.set(0,.22,sign*.1);
+    root.add(joint);
+    part(joint, geoLemLimb, matLemRobe, 0,-.076,0).scale.setScalar(.77);
+    ball(joint, matBoot, .037,-.158,0,.112,.064,.078);
+    ball(joint, matTrim, .04,-.194,0,.105,.025,.076,true);
+    return joint;
+  }
+  const armL = arm(1), armR = arm(-1), legL = leg(1), legR = leg(-1);
 
   // Deployable Floater Umbrella
   const umbrella = new THREE.Group();
-  umbrella.position.set(0, 1.15, 0);
+  umbrella.position.set(.1, 1.05, 0);
   const pole = new THREE.Mesh(geoUmbrellaPole, matTool);
   pole.position.y = 0.22;
   const canopy = new THREE.Mesh(geoUmbrellaCap, matUmbrella);
@@ -1342,9 +1584,11 @@ function createLemmingMesh() {
 
   // Climber headband badge & Floater folded pack
   const climbBadge = new THREE.Mesh(geoBadge, matClimberBadge);
-  climbBadge.position.set(0, 0.88, 0);
+  climbBadge.position.set(0, .087, 0);
+  climbBadge.rotation.x = Math.PI/2;
+  climbBadge.scale.setScalar(1.31);
   climbBadge.visible = false;
-  root.add(climbBadge);
+  head.add(climbBadge);
 
   const floatPack = new THREE.Mesh(geoTool, matFloaterPack);
   floatPack.position.set(-0.20, 0.52, 0);
@@ -1353,8 +1597,144 @@ function createLemmingMesh() {
   floatPack.visible = false;
   root.add(floatPack);
 
-  root.userData = { body, head, hairGroup, armL, armR, legL, legR, umbrella, blockRing, tool, climbBadge, floatPack };
+  root.userData = { body, head, eyes, hair, fine, armL, armR, legL, legR, umbrella, blockRing, tool, climbBadge, floatPack,
+    action: '', elapsed: 0, swing: 0, swingV: 0, tips: 0, tipsV: 0, lift: 0, bounce: 0 };
   return root;
+}
+
+// Paint one panoramic texture per biome/viewport, independent of the simulation RNG.
+// A distant moon, ribbons of light and successively darker ridges give the stage depth.
+function paintSky(key) {
+  const ratio = Math.min(renderer.getPixelRatio(), 2560 / Math.max(innerWidth, innerHeight));
+  const w = Math.round(innerWidth * ratio), h = Math.round(innerHeight * ratio);
+  const next = `${key}:${w}:${h}`;
+  if (next === skyKey) return;
+  skyKey = next;
+  const b = BIOMES[key];
+  const volcanic = key === 'forge' || key === 'inferno';
+  const forest = ['cavern', 'glacier', 'sunken'].includes(key);
+  const canvas = sky.image;
+  canvas.width = w; canvas.height = h;
+  const g = canvas.getContext('2d');
+  let seed = 891;
+  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const blend = (a, c, t) => cssCol(mixCol(a, c, t));
+  const ink = blend(_light ? PALETTE.foreground : PALETTE.background, '#000000', .72);
+  const shade = blend(ink, b.pillar(), .24);
+  const hue = blend(b.crystalA(), b.rim(), .55);
+  const dusk = blend(ink, b.crystalB(), _light ? .42 : .19);
+  const horizon = blend(hue, volcanic ? PALETTE.orange : b.crystalB(), .3);
+  const skyFill = g.createLinearGradient(0, 0, 0, h);
+  skyFill.addColorStop(0, blend(ink, b.wall(), .42));
+  skyFill.addColorStop(.32, dusk);
+  skyFill.addColorStop(.65, horizon);
+  skyFill.addColorStop(1, shade);
+  g.fillStyle = skyFill;
+  g.fillRect(0, 0, w, h);
+  const disc = (x, y, r, color) => {
+    g.fillStyle = color;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  };
+  const moonX = w * .78, moonY = h * .215, radius = Math.min(w,h) * .108;
+  const moon = blend(hue, '#ffffff', .66);
+  const halo = g.createRadialGradient(moonX, moonY, radius, moonX, moonY, radius * 3.6);
+  halo.addColorStop(0, moon + '99'); halo.addColorStop(.3, hue + '60'); halo.addColorStop(1, hue + '00');
+  disc(moonX, moonY, radius * 3.6, halo);
+  // Fine vertical folds of the aurora, with soft feathered upper edges.
+  for (let i = 0; i < 2; i++) {
+    for (let x = 0; x < w; x += 2) {
+      const u = x / w;
+      const y = h * (.27 + i * .13 + .10 * Math.sin(8*u + i) + .035 * Math.cos(19*u));
+      const ray = g.createLinearGradient(0, y - h * (.25 + .08*rand()), 0, y + h * .08);
+      const tint = i ? hue : cssCol(b.crystalB());
+      ray.addColorStop(0, tint + '00'); ray.addColorStop(.74, tint + '55'); ray.addColorStop(1, tint + '00');
+      g.fillStyle = ray; g.fillRect(x, 0, 2, h);
+    }
+  }
+  for (let i = 0; i < 460; i++) {
+    const x = rand()*w, y = rand()*h*.58, r = (.3 + rand()**5 * 1.4) * h/850;
+    disc(x, y, r, moon + (i%3 ? 'aa' : 'ff'));
+    if (i % 17 === 0) {
+      g.fillRect(x-.5, y-4*r, 1, 8*r); g.fillRect(x-3*r, y-.5, 6*r, 1);
+    }
+  }
+  const planet = g.createLinearGradient(0, moonY-radius, 0, moonY+radius);
+  planet.addColorStop(0, moon); planet.addColorStop(.64, hue); planet.addColorStop(1, dusk);
+  disc(moonX, moonY, radius, planet);
+  g.save();
+  g.beginPath(); g.arc(moonX, moonY, radius, 0, Math.PI*2); g.clip();
+  for (let i = 0; i < 50; i++) {
+    disc(moonX+(rand()-.5)*radius*2, moonY+(rand()-.5)*radius*2, radius*rand()*.16, dusk+'18');
+  }
+  g.restore();
+  for (const k of [1.52, 1.62, 1.67]) {
+    g.beginPath(); g.ellipse(moonX, moonY, radius*k, radius*.24, -.28, -.92, Math.PI+.92);
+    g.strokeStyle = moon+'aa'; g.lineWidth = k === 1.52 ? radius*.055 : 1; g.stroke();
+  }
+  const triangle = (x,y,width,height) => {
+    g.beginPath(); g.moveTo(x-width,y); g.lineTo(x,y-height); g.lineTo(x+width,y); g.fill();
+  };
+  for (let layer = 0; layer < 5; layer++) {
+    const ground = blend(ink, horizon, [.48, .26, .115, .04, .008][layer]);
+    g.fillStyle = ground;
+    const ridge = u => h*(.43 + .112*layer + .062*Math.sin(12*u + layer*3) +
+      .042*Math.cos(21*u+layer) + .026*Math.cos(50*u+layer) - .085*Math.pow(2*u-1, 4));
+    g.beginPath(); g.moveTo(0,h);
+    for (let x=0; x<=w; x+=3) g.lineTo(x,ridge(x/w)+rand()*4);
+    g.lineTo(w,h); g.fill();
+    if (layer === 1) {
+      // A skyline of turrets and lit windows on the distant pass.
+      for (let i=0; i<17; i++) {
+        const x = w*(.49 + rand()*.15), y = ridge(x/w)+6;
+        const width = h*(.008+rand()*.018), height = h*(.04+rand()*.14);
+        g.fillStyle = ground;
+        g.fillRect(x-width/2, y-height, width, height);
+        triangle(x, y-height, width*.78, width*2.4);
+        g.fillStyle = cssCol(b.flame())+'88';
+        for (let j=0; j<3; j++) if (rand()>.35) g.fillRect(x-1, y-height+4+j*7, 2, 3);
+      }
+    }
+    if (layer < 2) continue;
+    g.fillStyle = ground;
+    for (let x=0; x<w; x+=h*(.004+rand()*.02)) {
+      const y = ridge(x/w)+5, size = h*(.02+rand()**2*.036*layer);
+      if (forest) {
+        for (let i=0; i<4; i++) triangle(x,y-size*i*.17,size*(.24-i*.04),size*.55);
+      } else {
+        triangle(x,y,size*(volcanic ? .55 : .13),size);
+      }
+    }
+  }
+  sky.needsUpdate = true;
+  scene.background = sky;
+}
+
+function buildGlow() {
+  const disc = document.createElement('canvas');
+  disc.width = disc.height = 128;
+  const g = disc.getContext('2d');
+  const fade = g.createRadialGradient(64,64,0,64,64,64);
+  fade.addColorStop(0, '#fff'); fade.addColorStop(.3, '#ffffff60'); fade.addColorStop(1, '#ffffff00');
+  g.fillStyle = fade;
+  g.fillRect(0,0,128,128);
+  const map = new THREE.CanvasTexture(disc);
+  const aura = (color, width, height) => {
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    }));
+    sprite.scale.set(width, height, 1);
+    return sprite;
+  };
+  exitHalo = aura(PALETTE.green, 5, 5);
+  exitHalo.position.set(0, 1, .78);
+  exitPulse = new THREE.Mesh(new THREE.RingGeometry(.95, 1, 40),
+    new THREE.MeshBasicMaterial({ color: PALETTE.green, transparent: true, depthWrite: false }));
+  exitPulse.position.set(0, .94, .82);
+  exitGroup.add(exitHalo, exitPulse);
+  hatchHalo = aura(PALETTE.cyan, 3.6, 1.8);
+  hatchHalo.position.set(0, .2, .92);
+  hatchGroup.add(hatchHalo);
+  hatch2Group.add(hatchHalo.clone());
 }
 
 // Build reusable 3D props (Sky Hatch, Exit Temple, Background Diorama, Reticle, Particle Pool)
@@ -1411,9 +1791,13 @@ function build() {
   instHazard = makeInst(hazGeo, matHazard, false);
   instOneWayR = makeInst(cellGeo, matOneWayR);
   instOneWayL = makeInst(cellGeo, matOneWayL);
+  grassBlades = makeInst(new THREE.ConeGeometry(.075, .36, 4),
+    new THREE.MeshStandardMaterial({color: PALETTE.green, emissive: PALETTE.green, emissiveIntensity: .24}), false);
+  blooms = makeInst(new THREE.IcosahedronGeometry(.08),
+    new THREE.MeshStandardMaterial({color: PALETTE.yellow, emissive: PALETTE.yellow, emissiveIntensity: .65}), false);
 
-  // Diorama plinth base & recessed atmospheric cavern backdrop
-  const plinthMat = new THREE.MeshStandardMaterial({
+  // Floating plinth, with an inlaid edge and paired crystal gardens.
+  plinthMat = new THREE.MeshStandardMaterial({
     color: mixCol(PALETTE.background, PALETTE.muted, _light ? 0.25 : 0.35),
     roughness: 0.85,
   });
@@ -1422,35 +1806,6 @@ function build() {
   plinth.receiveShadow = true;
   bgGroup.add(plinth);
 
-  backWallMat = new THREE.MeshStandardMaterial({
-    color: mixCol(PALETTE.background, PALETTE.muted, _light ? 0.12 : 0.18),
-    roughness: 0.95,
-  });
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(WORLD_W + 2.0, WORLD_H + 1.2, 0.5), backWallMat);
-  backWall.position.set(0, WORLD_H * 0.5, -2.5);
-  backWall.receiveShadow = true;
-  bgGroup.add(backWall);
-
-  // Sculpted background stone columns, arches, and glowing crystal clusters for diorama depth
-  pillarMat = new THREE.MeshStandardMaterial({
-    color: mixCol(PALETTE.background, PALETTE.muted, _light ? 0.22 : 0.32),
-    roughness: 0.85,
-  });
-  const pillarGeo = new THREE.BoxGeometry(1.6, WORLD_H, 1.1);
-  for (let i = -2; i <= 2; i++) {
-    const pil = new THREE.Mesh(pillarGeo, pillarMat);
-    pil.position.set(i * 7.2, WORLD_H * 0.5, -1.9);
-    pil.receiveShadow = true;
-    bgGroup.add(pil);
-  }
-  // Distant arch lintels
-  const archGeo = new THREE.TorusGeometry(3.6, 0.42, 8, 20, Math.PI);
-  for (let i = -2; i <= 1; i++) {
-    const arch = new THREE.Mesh(archGeo, pillarMat);
-    arch.position.set(i * 7.2 + 3.6, WORLD_H - 4.4, -1.9);
-    bgGroup.add(arch);
-  }
-  // Glowing cavern crystal clusters along back wall
   const crystalGeo = new THREE.ConeGeometry(0.28, 1.15, 5);
   crystalMatA = new THREE.MeshStandardMaterial({
     color: col(PALETTE.cyan),
@@ -1464,11 +1819,13 @@ function build() {
     emissiveIntensity: _light ? 0.2 : 0.8,
     roughness: 0.25,
   });
-  const crystalSpots = [[-13.2, 1.5, 0], [13.2, 1.5, 0], [-4.8, 1.5, 0], [4.8, 1.5, 0], [-7.2, 16.5, Math.PI], [7.2, 16.5, Math.PI]];
-  crystalSpots.forEach(([cx, cy, flip], idx) => {
+  const inlay = new THREE.Mesh(new THREE.BoxGeometry(WORLD_W + 2.46, .09, 3.65), crystalMatA);
+  inlay.position.set(0, .42, -.3);
+  bgGroup.add(inlay);
+  [-16, -15.25, 15.25, 16].forEach((cx, idx) => {
     const cg = new THREE.Group();
-    cg.position.set(cx, cy, -1.75);
-    cg.rotation.z = flip;
+    cg.position.set(cx, 1.45, -1.35);
+    cg.scale.setScalar(Math.abs(cx) === 16 ? 1.75 : .92);
     for (let k = 0; k < 3; k++) {
       const sp = new THREE.Mesh(crystalGeo, idx % 2 === 0 ? crystalMatA : crystalMatB);
       sp.position.set((k - 1) * 0.26, k === 1 ? 0.15 : 0, 0);
@@ -1478,24 +1835,6 @@ function build() {
     }
     bgGroup.add(cg);
   });
-
-  // Wall-mounted cavern sconces along background columns
-  const sconceMat = new THREE.MeshStandardMaterial({ color: mixCol(PALETTE.muted, PALETTE.foreground, 0.2), roughness: 0.5, metalness: 0.4 });
-  sconceFlameMat = new THREE.MeshStandardMaterial({
-    color: col(PALETTE.yellow), emissive: col(PALETTE.orange),
-    emissiveIntensity: _light ? 0.35 : 1.1, roughness: 0.2,
-  });
-  const sconceBracketGeo = new THREE.CylinderGeometry(0.08, 0.05, 0.55, 6);
-  const sconceFlameGeo = new THREE.OctahedronGeometry(0.18, 0);
-  for (let i = -2; i <= 2; i++) {
-    const sg = new THREE.Group();
-    sg.position.set(i * 7.2, 11.4, -1.25);
-    const br = new THREE.Mesh(sconceBracketGeo, sconceMat);
-    const fl = new THREE.Mesh(sconceFlameGeo, sconceFlameMat);
-    fl.position.y = 0.42;
-    sg.add(br, fl);
-    bgGroup.add(sg);
-  }
 
   // Ambient floating cavern spores / snow / embers / bubbles
   const dustCount = 120;
@@ -1525,6 +1864,8 @@ function build() {
     color: col(PALETTE.cyan), emissive: col(PALETTE.cyan),
     emissiveIntensity: _light ? 0.35 : 1.0, roughness: 0.2,
   });
+  const hatchTrim = new THREE.BoxGeometry(.12, .64, 1.94);
+  const hatchIndicator = new THREE.BoxGeometry(.25, .08, .06);
   const makeHatch = () => {
     const g = new THREE.Group();
     const top = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.5, 1.8), hatchShellMat);
@@ -1537,6 +1878,14 @@ function build() {
     const rf = new THREE.Group(); rf.position.set(0.75, 0.12, 0);
     const fr = new THREE.Mesh(flapGeo, hatchShellMat); fr.position.x = -0.37; rf.add(fr);
     g.add(top, core, lf, rf);
+    for (const side of [-1, 1]) {
+      const trim = new THREE.Mesh(hatchTrim, matSteel);
+      trim.position.set(.84 * side, .54, 0);
+      const light = new THREE.Mesh(hatchIndicator, hatchGlowMat);
+      light.position.set(.1 * side, .55, .92);
+      light.rotation.z = .55 * side;
+      g.add(trim, light);
+    }
     propsGroup.add(g);
     return { g, lf, rf };
   };
@@ -1577,6 +1926,7 @@ function build() {
   exitFlameR = new THREE.Mesh(flameGeo, flameMat); exitFlameR.position.set(0.98, 1.72, 0.45);
   exitGroup.add(epL, epR, lintel, roof, exitPortalMesh, exitFlameL, exitFlameR);
   propsGroup.add(exitGroup);
+  buildGlow();
 
   // 3D Targeting Reticle
   reticleGroup = new THREE.Group();
@@ -1622,11 +1972,23 @@ function build() {
     new THREE.Vector2(0.15, 0.24),
     new THREE.Vector2(0.06, 0.26),
   ];
-  geoLemBody = new THREE.LatheGeometry(robePoints, 12);
-  geoLemHead = new THREE.SphereGeometry(0.175, 12, 10);
-  geoLemHair = new THREE.ConeGeometry(0.11, 0.26, 6);
-  geoLemLimb = new THREE.CapsuleGeometry(0.055, 0.12, 4, 6);
-  geoLemEye = new THREE.SphereGeometry(0.028, 6, 6);
+  geoLemBody = new THREE.LatheGeometry(robePoints, 40);
+  const cloth = geoLemBody.attributes.position;
+  for (let i=0; i<cloth.count; i++) {
+    const angle = Math.atan2(cloth.getX(i),cloth.getZ(i));
+    const fold = 1 + Math.sin(10*angle) * (.24-cloth.getY(i)) * .10;
+    cloth.setX(i,cloth.getX(i)*fold);
+    cloth.setZ(i,cloth.getZ(i)*fold);
+  }
+  geoLemBody.computeVertexNormals();
+  geoLemHead = new THREE.SphereGeometry(.24, 28, 20);
+  geoLemHair = makeHair();
+  geoLemLimb = new THREE.CapsuleGeometry(.073,.126,5,12);
+  geoLemEye = new THREE.SphereGeometry(1,14,10);
+  geoCollar = new THREE.TorusGeometry(.232,.017,6,32);
+  geoCuff = new THREE.CylinderGeometry(.079,.078,.032,16);
+  geoSmile = new THREE.TorusGeometry(.049,.009,6,16,Math.PI*.72);
+  geoSmile.rotateZ(Math.PI*1.14);
 
   const umbPoints = [
     new THREE.Vector2(0.0, 0.20),
@@ -1651,11 +2013,15 @@ function build() {
     roughness: 0.5,
   });
   matLemHair = new THREE.MeshStandardMaterial({
-    color: _light ? mixCol(PALETTE.green, PALETTE.foreground, 0.14) : col(PALETTE.green),
+    color: col(PALETTE.green), vertexColors: true,
     emissive: col(PALETTE.green),
-    emissiveIntensity: _light ? 0.08 : 0.26,
-    roughness: 0.45,
+    emissiveIntensity: _light ? .09 : .16,
+    roughness: .29,
   });
+  matTrim = new THREE.MeshStandardMaterial({color: mixCol(PALETTE.yellow, '#ffffff', .16), roughness: .33, metalness: .2});
+  matBoot = new THREE.MeshStandardMaterial({color: mixCol(PALETTE.orange, '#000000', .78), roughness: .52});
+  matBlush = new THREE.MeshStandardMaterial({color: mixCol(PALETTE.red, matLemSkin.color, .58), roughness: .57});
+  matGlint = new THREE.MeshBasicMaterial({color: '#ffffff'});
   matLemEye = new THREE.MeshBasicMaterial({ color: _light ? col(PALETTE.foreground) : col(PALETTE.background) });
   matUmbrella = new THREE.MeshStandardMaterial({
     color: col(PALETTE.yellow),
@@ -1670,6 +2036,23 @@ function build() {
     color: col(PALETTE.cyan), emissive: col(PALETTE.cyan), emissiveIntensity: _light ? 0.2 : 0.7,
   });
   matFloaterPack = new THREE.MeshStandardMaterial({ color: col(PALETTE.yellow), roughness: 0.45 });
+
+  // The same rig performs on the title screen without joining the simulation.
+  showcase = createLemmingMesh();
+  showcase.position.set(-8.8, 1, 4.6);
+  showcase.scale.setScalar(7.5);
+  showcase.rotation.y = -Math.PI/2;
+  const podium = new THREE.Group();
+  podium.position.copy(showcase.position);
+  for (const [r, y, h, mat] of [[4.1,-.55,.86,matSteel],[4.16,-.17,.16,crystalMatA],[4.12,-.06,.12,plinthMat]]) {
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r,r*.97,h,48), mat);
+    disc.position.y = y;
+    disc.receiveShadow = true;
+    podium.add(disc);
+  }
+  podium.add(showcase);
+  showcase.position.set(0,0,0);
+  scene.add(podium);
 
   // Reusable particle burst Points system
   particleGeo = new THREE.BufferGeometry();
@@ -1714,22 +2097,15 @@ function build() {
     e.stopPropagation();
     if (levelBannerActive) advanceAfterClear();
   });
-  $('btn-fresh').addEventListener('click', e => {
-    e.stopPropagation();
-    startFreshCampaign(false);
-  });
-  $('btn-over-fresh').addEventListener('click', e => {
-    e.stopPropagation();
-    startFreshCampaign(true);
-  });
+  setupMenus();
 
   // Restore saved campaign state (skipping when FIXED_SEED is set so #seed=1 stays deterministic)
   if (!FIXED_SEED) {
     const st = saved.get('state', null);
-    if (st && typeof st.level === 'number' && st.level >= 0 && st.level < LEVELS.length) {
+    if (st && Number.isInteger(st.level) && st.level >= 0 && st.level < LEVELS.length) {
       currentLevel = st.level;
-      campaignScore = Number(st.campaignScore) || 0;
-      clearedLevels = Array.isArray(st.cleared) ? st.cleared.slice() : [];
+      campaignScore = Number.isSafeInteger(st.campaignScore) && st.campaignScore > 0 ? st.campaignScore : 0;
+      clearedLevels = LEVELS.flatMap((_, i) => Array.isArray(st.cleared) && st.cleared.includes(i) ? [i] : []);
     }
   }
   renderTitleLevelPicks();
@@ -1746,20 +2122,129 @@ function clearCampaignState() {
   saved.remove('state');
 }
 
-function startFreshCampaign(launchNow) {
+function resetCampaign() {
   currentLevel = 0;
   campaignScore = 0;
   clearedLevels = [];
   clearCampaignState();
-  renderTitleLevelPicks();
-  if (launchNow) startRound();
 }
 
-function renderTitleLevelPicks() {
+// One personal best per name per level. Only the points earned on that
+// level count, even when entering from a late campaign checkpoint.
+const playerName = value => typeof value === 'string'
+  ? value.trim().replace(/\s+/g, ' ').toUpperCase().slice(0, 12) : '';
+let player = (!FIXED_SEED && playerName(saved.get('player', ''))) || 'PLAYER 1';
+let boardLevel = 0;
+const boards = LEVELS.map((lvl, index) => {
+  const rows = FIXED_SEED ? [] : saved.get(`records:${index}`, []);
+  if (!Array.isArray(rows)) return [];
+  return rows.filter(r => r?.name && playerName(r.name) === r.name && Number.isInteger(r.points) &&
+    Number.isInteger(r.rescued) && r.rescued >= lvl.need && r.rescued <= lvl.total &&
+    r.points >= r.rescued * 100 && r.points <= r.rescued * 100 + lvl.time * 5)
+    .sort((a, b) => b.points - a.points).slice(0, 10);
+});
+
+function recordClear(points) {
+  const rows = boards[currentLevel];
+  const previous = rows.find(r => r.name === player);
+  let result = `${player} · ${formatScore(points)} pts`;
+  if (!previous || points > previous.points) {
+    const row = { name: player, points, rescued: savedCount };
+    if (previous) rows.splice(rows.indexOf(previous), 1);
+    rows.push(row);
+    rows.sort((a, b) => b.points - a.points);
+    rows.splice(10);
+    const place = rows.indexOf(row) + 1;
+    if (place) {
+      if (!FIXED_SEED) saved.set(`records:${currentLevel}`, rows);
+      result += place === 1 ? ' · NEW #1!' : ` · NEW BEST #${place}!`;
+    }
+  } else {
+    result += ` · Best ${formatScore(previous.points)}`;
+  }
+  $('rank').textContent = result;
+}
+
+function renderBoard() {
+  $('board-name').textContent = `${boardLevel + 1} · ${LEVELS[boardLevel].name}`;
+  const table = $('board');
+  table.replaceChildren();
+  const rows = boards[boardLevel];
+  $('empty').hidden = rows.length > 0;
+  rows.forEach((entry, index) => {
+    const row = table.insertRow();
+    row.classList.toggle('mine', entry.name === player);
+    for (const value of [index + 1, entry.name, entry.rescued, formatScore(entry.points)]) {
+      row.insertCell().textContent = value;
+    }
+  });
+}
+
+function chooseLevel(idx) {
+  currentLevel = (idx + LEVELS.length) % LEVELS.length;
+  renderTitleLevelPicks();
+  loadLevel(currentLevel);
+  sound(520, 0.05, 'triangle', 620, 0.08);
+}
+
+function setupMenus() {
+  const field = $('player');
+  field.value = player;
+  field.onfocus = () => field.select();
+  field.onblur = () => {
+    player = playerName(field.value) || player;
+    field.value = player;
+    if (!FIXED_SEED) saved.set('player', player);
+  };
+  field.onkeydown = e => {
+    if (e.isComposing) return;
+    if (e.code === 'Escape') field.value = player;
+    if (e.code === 'Enter' || e.code === 'Escape') field.blur();
+  };
+  // The game frame prevents mouse focus on buttons; commit a pending edit
+  // before a button's click starts a round or opens a score table.
+  document.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) field.blur();
+  });
+  $('btn-play').onclick = $('replay').onclick = startRound;
+  $('btn-pause').onclick = () => show('paused');
+  $('btn-cam').onclick = () => setCloseup(!closeup);
+  $('resume').onclick = () => show('playing');
+  $('btn-help').onclick = () => { _helpFrom = 'title'; show('help'); };
+  $('close-help').onclick = () => show(_helpFrom);
+  $('btn-fresh').onclick = () => $('fresh').showModal();
+  $('confirm-fresh').onclick = () => { $('fresh').close(); resetCampaign(); startRound(); };
+  $('btn-levels').onclick = () => { renderTitleLevelPicks(); $('levels').showModal(); };
+  for (const btn of document.querySelectorAll('[data-close]')) btn.onclick = () => btn.closest('dialog').close();
+  for (const btn of document.querySelectorAll('[data-menu]')) btn.onclick = () => {
+    if (state === 'won') resetCampaign();
+    show('title');
+    chooseLevel(currentLevel);
+  };
+  for (const btn of document.querySelectorAll('[data-scores]')) btn.onclick = () => {
+    boardLevel = currentLevel;
+    renderBoard();
+    $('scores').showModal();
+  };
+  function step(delta) {
+    if (!$('scores').open) return chooseLevel(currentLevel + delta);
+    boardLevel = (boardLevel + delta + LEVELS.length) % LEVELS.length;
+    renderBoard();
+  }
+  for (const btn of document.querySelectorAll('[data-step]')) btn.onclick = () => step(Number(btn.dataset.step));
+  $('scores').onkeydown = e => {
+    if (e.code === 'ArrowRight') step(1);
+    if (e.code === 'ArrowLeft') step(-1);
+  };
+}
+
+function renderTitleLevelPicks(selectedTitleTier = LEVELS[currentLevel].tier) {
   const wrap = $('title-levels');
-  if (!wrap) return;
-  wrap.innerHTML = '';
-  selectedTitleTier = LEVELS[currentLevel]?.tier ?? selectedTitleTier;
+  const lvl = LEVELS[currentLevel];
+  $('stage-number').textContent = `${lvl.tier}  /  LEVEL ${String(currentLevel + 1).padStart(2, '0')} OF ${LEVELS.length}`;
+  $('stage-name').textContent = lvl.name;
+  $('mission').textContent = `Rescue ${lvl.need} of ${lvl.total}  ·  ${Math.floor(lvl.time / 60)}:${String(lvl.time % 60).padStart(2, '0')}`;
+  wrap.replaceChildren();
   const tiers = [
     { key: 'FUN', cls: 'fun' },
     { key: 'TRICKY', cls: 'tricky' },
@@ -1776,11 +2261,8 @@ function renderTitleLevelPicks() {
     tab.textContent = `${t.key} (${doneCnt}/${tierLvls.length})`;
     tab.addEventListener('click', e => {
       e.stopPropagation();
-      selectedTitleTier = t.key;
-      currentLevel = tierLvls[0].i;
-      renderTitleLevelPicks();
-      loadLevel(currentLevel);
-      sound(540, 0.05, 'triangle', 660, 0.07);
+      renderTitleLevelPicks(t.key);
+      wrap.querySelector('.tier-tab.active').focus();
     });
     tabs.appendChild(tab);
   }
@@ -1795,31 +2277,23 @@ function renderTitleLevelPicks() {
     btn.textContent = `${idx + 1}. ${lvl.name}`;
     btn.addEventListener('click', e => {
       e.stopPropagation();
-      currentLevel = idx;
-      renderTitleLevelPicks();
-      loadLevel(currentLevel);
+      chooseLevel(idx);
+      $('levels').close();
     });
     grid.appendChild(btn);
   });
   wrap.appendChild(grid);
-  const freshBtn = $('btn-fresh');
-  if (freshBtn) freshBtn.style.display = (!FIXED_SEED && (currentLevel > 0 || clearedLevels.length > 0)) ? 'inline-block' : 'none';
+  $('btn-fresh').hidden = FIXED_SEED || !(currentLevel || clearedLevels.length);
 }
 
 function screenInput(code) {
   if (state === 'title') {
     if (code === 'ArrowRight' || code === 'KeyD') {
-      currentLevel = (currentLevel + 1) % LEVELS.length;
-      renderTitleLevelPicks();
-      loadLevel(currentLevel);
-      sound(520, 0.05, 'triangle', 620, 0.08);
+      chooseLevel(currentLevel + 1);
       return true;
     }
     if (code === 'ArrowLeft' || code === 'KeyA') {
-      currentLevel = (currentLevel + LEVELS.length - 1) % LEVELS.length;
-      renderTitleLevelPicks();
-      loadLevel(currentLevel);
-      sound(460, 0.05, 'triangle', 380, 0.08);
+      chooseLevel(currentLevel - 1);
       return true;
     }
   }
@@ -1828,6 +2302,7 @@ function screenInput(code) {
 
 // Fit the entire 3D diorama cleanly between the top HUD and bottom skill dock
 function resized() {
+  paintSky(LEVELS[currentLevel].biome);
   const boxCorners = [];
   for (const x of [-WORLD_W * 0.52, WORLD_W * 0.52]) {
     for (const y of [-0.4, WORLD_H + 0.4]) {
@@ -1853,7 +2328,43 @@ function resized() {
     if (fits()) far = mid; else near = mid;
   }
   place(far);
+  widePosition.copy(camera.position);
+  // Off-axis view keeps the showcase centered over its selector. Gameplay
+  // always uses the unshifted camera, including the very first pointer hit.
+  const stacked = camera.aspect <= 1.2;
+  previewCamera.setViewOffset(innerWidth, innerHeight,
+    stacked ? 0 : -.22 * innerWidth, (stacked ? .325 : .065) * innerHeight, innerWidth, innerHeight);
+  previewCamera.position.z = stacked ? Math.max(78, 54 / camera.aspect) : Math.max(39, 79 / camera.aspect);
+  scene.fog.near = Math.max(far, previewCamera.position.z) + 14;
+  scene.fog.far = scene.fog.near + 42;
+  previewCamera.far = camera.far = scene.fog.far + 2;
+  previewCamera.updateProjectionMatrix();
+  camera.updateProjectionMatrix();
   if (composer) composer.setSize(innerWidth, innerHeight);
+}
+
+function setCloseup(on) {
+  closeup = on;
+  $('btn-cam').setAttribute('aria-pressed', String(on));
+  $('btn-cam').classList.toggle('selected', on);
+  $('btn-cam').textContent = on ? 'C · Wide' : 'C · Zoom';
+}
+
+// Move the actual picking camera so raycasts and projected labels remain in sync.
+function followTarget(dt) {
+  const following = closeup && targetedLemming?.alive && !levelBannerActive;
+  if (!following && !zoomAmount) return;
+  zoomAmount = reduceMotion ? Number(following) : THREE.MathUtils.damp(zoomAmount, Number(following), 7, dt);
+  if (zoomAmount < .001) zoomAmount = 0;
+  if (following) {
+    const pos = targetedLemming.mesh.position;
+    const blend = reduceMotion || zoomAmount < .05 ? 1 : 1 - Math.exp(-15*dt);
+    followPoint.lerp(_tmpVec.set(pos.x, pos.y+.76, pos.z), blend);
+  }
+  const distance = Math.max(4.6, 3.7/camera.aspect);
+  _tmpVec.set(followPoint.x, followPoint.y+.12*distance, followPoint.z+distance);
+  camera.position.lerpVectors(widePosition, _tmpVec, zoomAmount);
+  camera.updateMatrixWorld();
 }
 
 // Grid coordinate helpers
@@ -1890,6 +2401,8 @@ function isHazard(gx, gy) { return getCell(gx, gy) === 6; }
 
 function rebuildTerrainInstances() {
   let cDirt = 0, cGrass = 0, cBrick = 0, cSteel = 0, cPlank = 0, cHaz = 0, cOwR = 0, cOwL = 0;
+  let blades = 0, flowers = 0;
+  const tint = new THREE.Color();
   for (let gy = 0; gy < GRID_H; gy++) {
     const wy = gridToWorldY(gy);
     for (let gx = 0; gx < GRID_W; gx++) {
@@ -1906,9 +2419,29 @@ function rebuildTerrainInstances() {
         _dummy.position.set(wx, wy, 0);
       }
       _dummy.updateMatrix();
-      if (val === 1) instDirt.setMatrixAt(cDirt++, _dummy.matrix);
-      else if (val === 2) instGrass.setMatrixAt(cGrass++, _dummy.matrix);
-      else if (val === 3) instBrick.setMatrixAt(cBrick++, _dummy.matrix);
+      // Cell coordinates keep variation stable when a tunnel is cut.
+      const variation = ((gx * 17 + gy * 41 + gx * gy * 7) % 31) / 31;
+      if (val === 1) {
+        const shade = getCell(gx, gy + 1) === 2 ? .55 : .72 + variation * .45;
+        instDirt.setColorAt(cDirt, tint.setScalar(shade));
+        instDirt.setMatrixAt(cDirt++, _dummy.matrix);
+      } else if (val === 2) {
+        instGrass.setMatrixAt(cGrass++, _dummy.matrix);
+        if (getCell(gx, gy + 1) || blades + 3 > grassBlades.instanceMatrix.count) continue;
+        for (let i = -1; i <= 1; i++) {
+          const s = .38 + variation * (i ? .5 : .78);
+          _dummy.position.set(wx + i*.11, wy + CELL/2 + .115*s, -.56 + variation*.4);
+          _dummy.rotation.z = -i*.48;
+          _dummy.scale.set(1, s, 1);
+          _dummy.updateMatrix();
+          grassBlades.setMatrixAt(blades++, _dummy.matrix);
+        }
+        if (variation > .82) {
+          _dummy.position.set(wx, wy+.61, -.35);
+          _dummy.updateMatrix();
+          blooms.setMatrixAt(flowers++, _dummy.matrix);
+        }
+      } else if (val === 3) instBrick.setMatrixAt(cBrick++, _dummy.matrix);
       else if (val === 4) instSteel.setMatrixAt(cSteel++, _dummy.matrix);
       else if (val === 5) instPlank.setMatrixAt(cPlank++, _dummy.matrix);
       else if (val === 6) instHazard.setMatrixAt(cHaz++, _dummy.matrix);
@@ -1924,6 +2457,11 @@ function rebuildTerrainInstances() {
   instHazard.count = cHaz; instHazard.instanceMatrix.needsUpdate = true;
   instOneWayR.count = cOwR; instOneWayR.instanceMatrix.needsUpdate = true;
   instOneWayL.count = cOwL; instOneWayL.instanceMatrix.needsUpdate = true;
+  grassBlades.count = blades; blooms.count = flowers;
+  grassBlades.instanceMatrix.needsUpdate = blooms.instanceMatrix.needsUpdate = true;
+  if (instDirt.instanceColor) instDirt.instanceColor.needsUpdate = true;
+  // Instance extents change between previews, especially after an empty level.
+  for (const mesh of terrainGroup.children) mesh.boundingSphere = null;
 }
 
 function spawnParticles(x, y, hex, count = 12, speed = 4.2, upward = 2.0) {
@@ -1948,8 +2486,10 @@ function spawnParticles(x, y, hex, count = 12, speed = 4.2, upward = 2.0) {
 
 function applyBiome(biomeKey) {
   const b = BIOMES[biomeKey] ?? BIOMES.cavern;
-  if (backWallMat) backWallMat.color.copy(b.wall());
-  if (pillarMat) pillarMat.color.copy(b.pillar());
+  paintSky(biomeKey);
+  plinthMat.color.copy(b.pillar()).multiplyScalar(.55);
+  blooms.material.color.copy(b.flame());
+  grassBlades.material.color.set(PALETTE.green).multiply(b.grassTint());
   if (crystalMatA) {
     const ca = b.crystalA();
     crystalMatA.color.copy(ca);
@@ -1965,12 +2505,16 @@ function applyBiome(biomeKey) {
   if (matGrassTop && b.grassTint) matGrassTop.color.copy(b.grassTint());
   if (matGrassSide && b.grassTint) matGrassSide.color.copy(b.grassTint());
   if (dustMat && b.dustCol) dustMat.color.copy(b.dustCol());
-  if (sconceFlameMat && b.flame) sconceFlameMat.emissive.copy(b.flame());
   currentDustVy = b.dustVy ?? 0.22;
 }
 
 function buildLevelGadgets(lvl) {
-  while (gadgetsGroup.children.length) gadgetsGroup.remove(gadgetsGroup.children[0]);
+  const resources = new Set();
+  gadgetsGroup.traverse(obj => {
+    if (obj.isMesh || obj.isPoints) { resources.add(obj.geometry); resources.add(obj.material); }
+  });
+  gadgetsGroup.clear();
+  for (const item of resources) item.dispose();
   activeSprings = [];
   activePortals = [];
 
@@ -1998,6 +2542,14 @@ function buildLevelGadgets(lvl) {
   // 3D Swirling Arcane Teleporter Portals
   if (Array.isArray(lvl.portals)) {
     const ringGeo = new THREE.TorusGeometry(0.56, 0.09, 10, 24);
+    const sparks = new THREE.BufferGeometry();
+    const stars = [];
+    for (let j = 0; j < 24; j++) {
+      const angle = j * Math.PI / 6, distance = .18 + j * .027;
+      stars.push(Math.cos(angle)*distance, Math.sin(angle)*distance, .1);
+    }
+    sparks.setAttribute('position', new THREE.Float32BufferAttribute(stars, 3));
+    const sparkMat = new THREE.PointsMaterial({color: mixCol(PALETTE.yellow, '#ffffff', .7), size: .18});
     const coreGeo = new THREE.CircleGeometry(0.48, 20);
     const inRingMat = new THREE.MeshStandardMaterial({ color: col(PALETTE.magenta), emissive: col(PALETTE.magenta), emissiveIntensity: _light ? 0.3 : 1.0, roughness: 0.2 });
     const inCoreMat = new THREE.MeshBasicMaterial({ color: col(PALETTE.magenta), transparent: true, opacity: 0.45, side: THREE.DoubleSide });
@@ -2012,6 +2564,8 @@ function buildLevelGadgets(lvl) {
       const gOut = new THREE.Group();
       gOut.position.set(outX, outY + 0.65, 0.28);
       gOut.add(new THREE.Mesh(ringGeo, outRingMat), new THREE.Mesh(coreGeo, outCoreMat));
+      gIn.add(new THREE.Points(sparks, sparkMat));
+      gOut.add(new THREE.Points(sparks, sparkMat));
       gadgetsGroup.add(gIn, gOut);
       activePortals.push({ inX, inY, outX, outY, gIn, gOut });
     }
@@ -2072,6 +2626,10 @@ function triggerNuke() {
 
 function loadLevel(idx) {
   const lvl = LEVELS[idx];
+  setCloseup(false);
+  zoomAmount = 0;
+  camera.position.copy(widePosition);
+  camera.updateMatrixWorld();
   applyBiome(lvl.biome);
   levelGrid.fill(0);
   const setRect = (x0, y0, x1, y1, type) => {
@@ -2089,7 +2647,7 @@ function loadLevel(idx) {
   clearCallouts();
   targetedLemming = null;
   levelBannerActive = false;
-  levelWonStats = null;
+  $('pause-hint').textContent = lvl.hint;
   $('banner').classList.remove('show');
 
   // Place Sky Hatch(es), Exit Temple & Level Gadgets
@@ -2103,6 +2661,7 @@ function loadLevel(idx) {
   exitGroup.position.set(gridToWorldX(lvl.exit[0]), lvl.exit[1] * CELL, 0);
   hatchOpenAmt = 0;
   hatch2OpenAmt = 0;
+  rescueFlash = 0;
   buildLevelGadgets(lvl);
 
   // Reset level counters & skills
@@ -2132,11 +2691,6 @@ function loadLevel(idx) {
 
 function reset() {
   loadLevel(currentLevel);
-  if (state === 'won') {
-    currentLevel = 0;
-    campaignScore = 0;
-    loadLevel(0);
-  }
 }
 
 function selectSkill(skill) {
@@ -2180,6 +2734,7 @@ function updateHudUI() {
   $('hud-level').textContent = `${lvl.tier} ${currentLevel + 1}/${LEVELS.length} · ${lvl.name}`;
   $('hud-out').textContent = alive;
   $('hud-saved').textContent = `${savedCount}/${lvl.need}`;
+  $('hud-saved-wrap').style.setProperty('--progress', `${Math.min(100, savedCount * 100 / lvl.need)}%`);
   $('hud-saved-wrap').className = 'hud-stat' + (savedCount >= lvl.need ? ' ok' : '');
   const secs = Math.max(0, Math.ceil(levelTime));
   const m = Math.floor(secs / 60), s = String(secs % 60).padStart(2, '0');
@@ -2205,7 +2760,8 @@ function spawnLemming() {
   const useSecond = Boolean(lvl.hatch2 && spawnedCount % 2 === 0);
   const src = useSecond ? lvl.hatch2 : lvl.hatch;
   const mesh = createLemmingMesh();
-  mesh.scale.setScalar(1.26);
+  mesh.rotation.order = 'YXZ';
+  mesh.rotation.y = useSecond ? -Math.PI : 0;
   const sx = gridToWorldX(src[0]);
   const sy = src[1] * CELL - 0.1;
   mesh.position.set(sx, sy, 0.28);
@@ -2280,6 +2836,8 @@ function killLemming(lem, reason) {
 
 function saveLemming(lem) {
   if (!lem.alive) return;
+  rescueFlash = 1;
+  if (!reduceMotion) $('hud-saved').animate({ transform: ['scale(1.45)', 'scale(1)'] }, 260);
   lem.alive = false;
   savedCount++;
   lemmingsGroup.remove(lem.mesh);
@@ -2401,13 +2959,23 @@ function cycleTarget(dx, dy) {
   sound(480, 0.04, 'triangle', 560, 0.06);
 }
 
+// Choosing the last stage from the menu must not wipe an unfinished campaign.
+function nextStage() {
+  for (let offset = 1; offset < LEVELS.length; offset++) {
+    const index = (currentLevel + offset) % LEVELS.length;
+    if (!clearedLevels.includes(index)) return index;
+  }
+  return -1;
+}
+
 function advanceAfterClear() {
   levelBannerActive = false;
   $('banner').classList.remove('show');
   if (!clearedLevels.includes(currentLevel)) clearedLevels.push(currentLevel);
   campaignScore = score;
-  if (currentLevel + 1 < LEVELS.length) {
-    currentLevel++;
+  const next = nextStage();
+  if (next !== -1) {
+    currentLevel = next;
     saveCampaignState();
     loadLevel(currentLevel);
     sound(523, 0.1, 'triangle', 784, 0.14);
@@ -2521,6 +3089,7 @@ function stepLemming(lem, dt) {
       lem.vx = 0; lem.vy = 0;
       lem.fallStartY = lem.y;
       lem.action = 'walk';
+      lem.landing = 1;
       sound(280, 0.05, 'triangle', 200, 0.06);
     } else {
       lem.y = nextY;
@@ -2550,6 +3119,7 @@ function stepLemming(lem, dt) {
         killLemming(lem, 'splat');
         return;
       }
+      if (fallDist > .8) lem.landing = 1;
       lem.action = 'walk';
     } else {
       lem.y = nextY;
@@ -2746,6 +3316,7 @@ function stepLemming(lem, dt) {
     if (other === lem || !other.alive || other.action !== 'block') continue;
     if (Math.abs(other.y - lem.y) < 0.95 && Math.abs(other.x - lem.x) < 0.56) {
       if ((other.x - lem.x) * lem.dir > 0) {
+        other.mesh.userData.bounce = lem.dir;
         lem.dir = -lem.dir;
         return;
       }
@@ -2784,6 +3355,22 @@ function stepLemming(lem, dt) {
   }
 }
 
+function celebrate() {
+  if (reduceMotion) return;
+  const colors = [PALETTE.green, PALETTE.yellow, PALETTE.cyan, PALETTE.magenta];
+  for (let i = 0; i < 48; i++) {
+    const piece = document.createElement('i');
+    piece.className = 'confetti';
+    piece.style.background = colors[i % colors.length];
+    piece.style.left = `${(i * 37) % 100}%`;
+    piece.style.top = '-2vh';
+    $('banner').appendChild(piece);
+    const motion = piece.animate({ transform: ['none', `translate(${i%2 ? 12 : -12}vw, 106vh) rotate(${360+i*19}deg)`] },
+      { duration: 1300 + (i*157)%1100, delay: (i*173)%540, easing: 'ease-in' });
+    motion.onfinish = () => piece.remove();
+  }
+}
+
 function update(dt) {
   // Handle level-clear transition banner first
   if (levelBannerActive) {
@@ -2798,6 +3385,7 @@ function update(dt) {
   if (wasPressed('rrDown')) changeReleaseRate(-8);
   if (wasPressed('rrUp')) changeReleaseRate(8);
   if (wasPressed('fast')) toggleFastForward();
+  if (wasPressed('closeup')) setCloseup(!closeup);
   if (wasPressed('bgm')) toggleBgm();
   if (wasPressed('retry')) { loadLevel(currentLevel); return; }
   if (wasPressed('nuke')) triggerNuke();
@@ -2821,6 +3409,8 @@ function update(dt) {
       const hovered = pickNearestLemming(_tmpVec.x, _tmpVec.y, 1.85);
       if (hovered) targetedLemming = hovered;
     }
+    // A stationary cursor shouldn't change targets as the camera passes a crowd.
+    if (closeup) pointerActive = false;
   }
 
   // Keyboard directional cycling across lemmings
@@ -2878,12 +3468,15 @@ function update(dt) {
         const timeBonus = Math.floor(levelTime) * 5;
         score = campaignScore + savedCount * 100 + timeBonus;
         levelBannerActive = true;
-        levelWonStats = { saved: savedCount, total: lvl.total, timeBonus };
+        recordClear(savedCount * 100 + timeBonus);
+        updateBest();
         const pct = Math.round((savedCount / lvl.total) * 100);
-        $('banner-title').textContent = currentLevel + 1 < LEVELS.length ? `LEVEL ${currentLevel + 1} CLEAR!` : 'MAYHEM CONQUERED!';
+        const next = nextStage();
+        $('banner-title').textContent = next === -1 ? 'CAMPAIGN CLEAR!' : `LEVEL ${currentLevel + 1} CLEAR!`;
         $('banner-detail').textContent = `Saved ${savedCount}/${lvl.total} (${pct}%) · +${timeBonus} time bonus`;
-        $('btn-next').textContent = currentLevel + 1 < LEVELS.length ? 'NEXT LEVEL' : 'FINISH CAMPAIGN';
+        $('btn-next').textContent = next === -1 ? 'FINISH CAMPAIGN' : `PLAY LEVEL ${next + 1}`;
         $('banner').classList.add('show');
+        celebrate();
         updateHudUI();
         sfxVictory();
         trackEvent(`/clear/level-${currentLevel + 1}`, `Cleared Level ${currentLevel + 1}: ${lvl.name}`);
@@ -2912,11 +3505,20 @@ function update(dt) {
 
 let _animTime = 0;
 function draw(dt) {
+  if (state === 'paused') dt = 0;
   _animTime += dt;
+  if (state === 'title') {
+    const t = reduceMotion ? 0 : _animTime;
+    const z = previewCamera.position.z;
+    previewCamera.position.x = z * (-.22 + Math.sin(t * .36) * .12);
+    previewCamera.position.y = 8 + z * (.27 + .035 * Math.sin(t * .55));
+    previewCamera.lookAt(0, 8 + Math.sin(t * 1.3) * .34, 0);
+  }
 
   // Show skill dock only while actively playing (hide on title/pause/over/help)
   const showDock = state === 'playing' && !levelBannerActive;
   $('dock').classList.toggle('hidden', !showDock);
+  $('hud').hidden = !showDock;
 
   // Animate molten hazard ripples
   if (texHazard && state !== 'paused') {
@@ -2955,6 +3557,14 @@ function draw(dt) {
 
   // Animate Exit Portal glow & flickering lantern flames
   if (exitPortalMesh) {
+    rescueFlash = Math.max(0, rescueFlash - dt * 1.65);
+    exitHalo.material.opacity = .62 + .15*Math.sin(_animTime*3) + rescueFlash*.7;
+    exitPulse.visible = rescueFlash > 0 && !reduceMotion;
+    exitPulse.material.opacity = rescueFlash;
+    exitPulse.scale.setScalar(.55 + (1 - rescueFlash)*2.2);
+    hatchHalo.material.opacity = .5 + .18*Math.cos(_animTime*3.4) + .4*Math.max(hatchOpenAmt, hatch2OpenAmt);
+    crystalMatA.emissiveIntensity = .65 + .25 * Math.sin(_animTime*2);
+    crystalMatB.emissiveIntensity = .65 + .25 * Math.cos(_animTime*2);
     exitPortalMesh.material.emissiveIntensity = (_light ? 0.35 : 1.0) + Math.sin(_animTime * 4.5) * 0.2;
     const fl = 0.85 + Math.sin(_animTime * 14) * 0.22;
     const fr = 0.85 + Math.cos(_animTime * 12.5) * 0.22;
@@ -2999,6 +3609,14 @@ function draw(dt) {
 
     if (state !== 'paused') lem.animPhase += dt * 11 * speedMul;
     const ph = lem.animPhase;
+    // Give landings weight, and let the canopy spring open over a few frames.
+    lem.landing = Math.max(0, (lem.landing || 0) - dt * 4 * speedMul);
+    const squash = reduceMotion ? 0 : Math.sin(lem.landing * Math.PI * 1.4) * lem.landing * .32;
+    lem.mesh.scale.set(1 + squash, 1 - squash, 1 + squash);
+    u.umbrella.scale.setScalar(lem.umbrellaOpen ? THREE.MathUtils.damp(u.umbrella.scale.x, 1, 16, dt) : .05);
+    u.umbrella.rotation.y = Math.sin(ph * .32) * .45;
+    u.hairGroup.rotation.z = Math.cos(ph * 2) * .075 - squash;
+    u.armL.rotation.x = u.armR.rotation.x = 0;
 
     if (lem.action === 'ohno') {
       lem.mesh.rotation.z = Math.sin(_animTime * 42) * 0.24;
@@ -3042,6 +3660,11 @@ function draw(dt) {
       u.legL.rotation.z = Math.sin(ph * 1.2) * 0.55;
       u.legR.rotation.z = -Math.sin(ph * 1.2) * 0.55;
     } else if (lem.action === 'dig' || lem.action === 'bash' || lem.action === 'mine' || lem.action === 'build') {
+      const strike = (Math.sin(ph * 1.5) + 1) * .5;
+      u.body.position.y = .42 - strike * .075;
+      u.head.position.y = .80 - strike * .1;
+      u.hairGroup.position.y = .94 - strike * .1;
+      u.tool.rotation.z = -.9 + strike * 1.15;
       u.armL.rotation.z = 0.9 + Math.sin(ph * 1.5) * 1.1;
       u.armR.rotation.z = 0.5 - Math.sin(ph * 1.5) * 0.5;
       u.legL.rotation.z = 0.18; u.legR.rotation.z = -0.18;
@@ -3152,25 +3775,36 @@ $('best').textContent = best === null ? '—' : formatScore(best);
 
 function show(next) {
   state = next;
+  $('banner').classList.toggle('show', levelBannerActive && state === 'playing');
   for (const id of ['title', 'paused', 'over', 'help']) $(id).classList.toggle('show', id === next || (id === 'over' && next === 'won'));
 }
 
 function startRound() {
+  _unlockSound();
+  if (state === 'won') resetCampaign();
+  show('playing');
   reset();
   _stepPressed.clear();               // the key that started the round is not its first move
   _stepClicks.clear();
-  show('playing');
   sound(440, 0.12, 'square', 880);
+}
+
+function updateBest() {
+  if (score <= (best ?? 0)) return false;
+  best = score;
+  if (!FIXED_SEED) saved.set('best', best);
+  $('best').textContent = formatScore(best);
+  return true;
 }
 
 function endRound(won, { title, detail } = {}) {
   if (state !== 'playing') return;
-  // A first round that scored nothing sets no best worth cheering.
-  const isBest = BEST_IS === 'lower' ? won && (best === null || score < best) : score > (best ?? 0);
-  if (isBest) { best = score; saved.set('best', best); $('best').textContent = formatScore(best); }
+  const isBest = updateBest();
+  $('over').classList.toggle('lost', !won);
+  $('replay').textContent = won ? 'Play again · Space' : 'Retry · Space';
   $('over-title').textContent = title ?? (won ? 'YOU WIN' : 'GAME OVER');
   $('over-detail').textContent = detail ?? `Score ${formatScore(score)}`;
-  $('over-best').textContent = isBest ? 'New best!' : '';
+  $('over-best').textContent = isBest ? `New campaign best · ${formatScore(best)}` : '';
   show(won ? 'won' : 'over');
 }
 
@@ -3183,7 +3817,7 @@ let _accumulator = 0;
 function frame() {
   const dt = Math.min(_clock.getDelta(), 0.1);       // a hidden window must not leap ahead
 
-  if (wasPressed('mute')) { _muted = !_muted; saved.set('muted', _muted); }
+  if (wasPressed('mute')) { _muted = !_muted; if (!FIXED_SEED) saved.set('muted', _muted); }
   if (state === 'help') {
     if (_pressed.size) show(_helpFrom);
   } else if (wasPressed('help') && state !== 'playing') {
@@ -3197,7 +3831,7 @@ function frame() {
   } else if (state === 'paused') {
     if (wasPressed('pause')) show('playing');
     else if (wasPressed('leave') && history.length > 1) history.back();   // back to Game Vibes, mid-round
-  } else if (wasPressed('pause')) {
+  } else if (wasPressed('pause') && !levelBannerActive) {
     show('paused');
   } else {
     _accumulator += dt;
@@ -3220,7 +3854,11 @@ function frame() {
   const shakeX = (Math.random() - 0.5) * shake, shakeY = (Math.random() - 0.5) * shake;
   camera.position.x += shakeX;
   camera.position.y += shakeY;
-  if (composer) composer.render(); else renderer.render(scene, camera);
+  const view = state === 'title' ? previewCamera : camera;
+  if (composer) {
+    composer.passes[0].camera = view;
+    composer.render();
+  } else renderer.render(scene, view);
   camera.position.x -= shakeX;
   camera.position.y -= shakeY;
 }

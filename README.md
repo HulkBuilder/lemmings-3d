@@ -31,7 +31,8 @@
 - **20 Handcrafted Levels** across all four iconic tiers: **Fun** (1–4), **Tricky** (5–7), **Taxing** (8–15), and **Mayhem** (16–20)
 - **All 8 Classic Skills** in authentic toolbar order: Climber, Floater, Bomber (`5..4..3..2..1` `"OH NO!"`), Blocker, Builder, Basher, Miner, and Digger
 - **Interactive 3D Contraptions:** Coiled **Spring Bounce Pads** with smooth 120 Hz ballistic arcs, swirling **Arcane Teleporters**, **One-Way Directional Walls** (`>>>` / `<<<`), and **Twin Sky-Hatches**
-- **8 Atmospheric 3D Biomes:** Lush Cavern, Marble Temple, Crystal Hollow, Molten Forge, Citadel Sky-Keep, Frozen Glacier (falling snow), Sunken Ruins (rising bubbles), Mayhem Inferno (rising embers), and Astral Sanctum
+- **9 Atmospheric 3D Biomes:** Lush Cavern, Marble Temple, Crystal Hollow, Molten Forge, Citadel Sky-Keep, Frozen Glacier (falling snow), Sunken Ruins (rising bubbles), Mayhem Inferno (rising embers), and Astral Sanctum
+- **Arcade menu:** Preview each floating stage under a procedurally painted sky, choose a player name and chase a local top-10 spot on each level.
 - **Rich Synthesized Web Audio:** Unique layered SFX per skill and gadget, victory fanfare, plus a toggleable retro baroque-chiptune background soundtrack (`B`)
 - **Zero Backend, Zero Build Step:** Pure HTML5 + Three.js running client-side in any modern desktop browser with automatic `localStorage` campaign progress
 
@@ -65,6 +66,10 @@
 ---
 
 ## Controls
+
+On the title screen, click **Player** to edit your name (up to 12 characters). Press **Enter** to accept it, use **← / →** or **Levels** to pick a stage, then press **Space** to play. Pause to see the level hint or return to the main menu.
+
+**Top scores** keeps each player's best clear per level: 100 points per rescue plus 5 per whole second remaining. Campaign points from earlier stages don't count toward that ranking. Names, scores and progress stay in the current browser profile; Game Vibes and the hosted site have separate saves. **New campaign** resets progress without erasing records.
 
 | Input | Action |
 |---|---|
